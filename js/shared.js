@@ -20,7 +20,7 @@ export function makeBoard(el, { fen = FEN.start, orientation = "white", interact
     style: {
       cssClass: "library", showCoordinates: interactive, animationDuration: animation,
       // Vector pieces (Wikimedia "Cburnett" set). Tested under Chrome's auto dark mode: black stays black.
-      pieces: { file: "pieces/standard.svg?v=6", tileSize: 40 },
+      pieces: { file: "pieces/standard.svg?v=7", tileSize: 40 },
     },
     extensions,
   });

@@ -1,7 +1,7 @@
 import { Chess } from "../vendor/chess.js";
-import { COURSES, loadLines } from "./openings.js?v=6";
-import { makeBoard, learnedCount, esc } from "./shared.js?v=6";
-import { stats, level, rankFor, totalSeals } from "./game.js?v=6";
+import { COURSES, loadLines } from "./openings.js?v=7";
+import { makeBoard, learnedCount, esc } from "./shared.js?v=7";
+import { stats, level, rankFor, totalSeals, loadLast } from "./game.js?v=7";
 
 // ---- library card ----
 function renderCard() {
@@ -18,6 +18,13 @@ function renderCard() {
   document.getElementById("rank-next").textContent = r.next
     ? `${r.next.seals - seals} more seal${r.next.seals - seals === 1 ? "" : "s"} to become ${/^[AEIOU]/.test(r.next.name) ? "an" : "a"} ${r.next.name}.`
     : "You hold the highest rank in the library.";
+  const last = loadLast();
+  const btn = document.getElementById("continue");
+  if (last && COURSES.some((c) => c.id === last.id)) {
+    btn.href = `course.html?id=${encodeURIComponent(last.id)}&line=${last.line}&mode=${last.mode === "train" ? "train" : "learn"}`;
+    btn.textContent = `Continue: ${last.name}`;
+    btn.title = last.title || "";
+  }
 }
 renderCard();
 
@@ -34,7 +41,7 @@ function render() {
       <a class="cover" href="course.html?id=${c.id}" aria-label="Open ${esc(c.name)}">
         <span class="ribbon" aria-hidden="true"></span>
         <span class="frontis">
-          <img class="crest" src="assets/crest-${c.id}.png?v=6" alt="">
+          <img class="crest" src="assets/crest-${c.id}.png?v=7" alt="">
           <span class="mini-board" data-id="${c.id}"></span>
         </span>
         <span class="title">${esc(c.name)}</span>

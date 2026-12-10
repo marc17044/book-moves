@@ -112,3 +112,26 @@ export function pulse(el, cls) {
   void el.offsetWidth; // restart the animation
   el.classList.add(cls);
 }
+
+// Streak tiers: the counter heats up as you keep getting moves right.
+export const TIERS = [
+  { at: 0, name: "", label: "" },
+  { at: 3, name: "warm", label: "Warming up" },
+  { at: 6, name: "fire", label: "On fire" },
+  { at: 10, name: "blaze", label: "Blazing" },
+  { at: 16, name: "inferno", label: "Unstoppable" },
+];
+export function tierFor(combo) {
+  let t = 0;
+  TIERS.forEach((k, i) => { if (combo >= k.at) t = i; });
+  return t;
+}
+
+// Where to pick up next time.
+const LAST = "bookmoves:last";
+export function saveLast(data) {
+  try { localStorage.setItem(LAST, JSON.stringify({ ...data, at: Date.now() })); } catch { /* no storage */ }
+}
+export function loadLast() {
+  try { return JSON.parse(localStorage.getItem(LAST)); } catch { return null; }
+}

@@ -1,10 +1,14 @@
 import { Chess } from "../vendor/chess.js";
-import { getCourse, loadLines, ROMAN } from "./openings.js?v=6";
+import { getCourse, loadLines, ROMAN } from "./openings.js?v=7";
 import {
   makeBoard, COLOR, INPUT_EVENT_TYPE, MARKER_TYPE, ARROW_TYPE,
   isLearned, recordRun, resetCourse, esc, moveLabel, movesText, learnedCount,
-} from "./shared.js?v=6";
-import { addXp, practisedToday, noteCombo, stats, toast, floatText, pulse, XP, rankFor, totalSeals } from "./game.js?v=6";
+} from "./shared.js?v=7";
+import {
+  addXp, practisedToday, noteCombo, stats, toast, floatText, pulse, XP, rankFor, totalSeals,
+  TIERS, tierFor, saveLast,
+} from "./game.js?v=7";
+import { sfx, isMuted, setMuted } from "./sound.js?v=7";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -19,7 +23,7 @@ document.title = `${course.name} | Book Moves`;
 $("course-name").textContent = course.name;
 $("course-sub").textContent = `For ${course.color === "white" ? "White" : "Black"}, ${course.firstMove}. ${course.summary}`;
 $("course-intro").textContent = course.intro;
-$("crest").src = `assets/crest-${course.id}.png?v=6`;
+$("crest").src = `assets/crest-${course.id}.png?v=7`;
 
 const userColor = course.color === "white" ? "w" : "b";
 const board = makeBoard($("board"), { orientation: course.color });
@@ -37,13 +41,10 @@ const state = {
   busy: false,
   orientation: course.color,
   combo: 0,
+  tier: 0,
+  autoplay: null,
+  token: 0, // bumps on every line/mode change so stale timers do nothing
 };
-
-function renderHud() {
-  $("combo").querySelector("b").textContent = state.combo;
-  $("combo").classList.toggle("hot", state.combo >= 5);
-  $("xp-chip").querySelector("b").textContent = stats().xp;
-}
 
 // ---------- data ----------
 function prepare(data) {
@@ -134,7 +135,7 @@ function renderHeader() {
   $("line-name").textContent = l.title;
   const upto = Math.min(l.moves.length, Math.max(l.split + 2, 8));
   $("line-moves").textContent = movesText(l.moves, 0, upto) + (upto < l.moves.length ? " …" : "");
-  $("seal-big") && ($("seal-big").hidden = !isLearned(course.id, l));
+  $("seal-big").hidden = !isLearned(course.id, l);
 }
 
 function renderMoves() {
@@ -156,12 +157,66 @@ function renderMoves() {
 function setNote(ply) {
   const m = line().moves[ply - 1];
   if (!m) {
-    $("note").innerHTML = state.mode === "learn" ? `<p class="hint-text">Press the forward button, or the right arrow key, to play the first move.</p>` : "";
+    $("note").innerHTML = state.mode === "learn"
+      ? `<p class="hint-text">Press the forward button or the right arrow key to play the first move, or play it yourself on the board.</p>`
+      : "";
     return;
   }
   $("note").innerHTML = `<p><b>${esc(moveLabel(ply - 1, m.san))}</b> ${esc(m.note || "")}</p>`;
 }
 
+function setStatus(text) {
+  $("status").textContent = text;
+}
+
+// ---------- the feedback badge on the board ----------
+// It stays until you start your next move, so you always have time to read it.
+function verdict(text, tone = "good") {
+  const v = $("verdict");
+  v.textContent = text;
+  v.className = `verdict ${tone}`;
+  v.hidden = false;
+  pulse(v, "show");
+}
+function clearVerdict() {
+  $("verdict").hidden = true;
+}
+
+// ---------- streak heat ----------
+function renderHud() {
+  const c = $("combo");
+  c.querySelector("b").textContent = state.combo;
+  c.querySelector(".combo-label").textContent = state.tier ? TIERS[state.tier].label : "Streak";
+  $("xp-chip").querySelector("b").textContent = stats().xp;
+  document.body.dataset.tier = TIERS[state.tier].name || "none";
+}
+
+function setCombo(n) {
+  const before = state.tier;
+  state.combo = n;
+  state.tier = tierFor(n);
+  renderHud();
+  if (state.tier > before) {
+    sfx.tier(state.tier);
+    pulse($("combo"), "ignite");
+    if (state.tier >= 2) toast(`<b>${TIERS[state.tier].label}!</b> ${n} correct moves in a row.`, "fire");
+  }
+}
+
+function embers(count) {
+  const box = $("embers");
+  for (let i = 0; i < count; i++) {
+    const e = document.createElement("i");
+    e.style.left = `${5 + Math.random() * 90}%`;
+    e.style.animationDelay = `${Math.random() * 0.35}s`;
+    e.style.setProperty("--drift", `${(Math.random() - 0.5) * 60}px`);
+    e.style.setProperty("--size", `${4 + Math.random() * 6}px`);
+    box.appendChild(e);
+    setTimeout(() => e.remove(), 1700);
+  }
+}
+
+// ---------- board helpers ----------
 function clearAnnotations() {
   board.removeArrows();
   board.removeMarkers();
@@ -179,6 +234,14 @@ function gameAt(ply) {
   line().moves.slice(0, ply).forEach((m) => g.move(m.san));
   return g;
 }
+function showDots(square) {
+  board.removeLegalMovesMarkers();
+  const moves = state.game.moves({ square, verbose: true });
+  board.addLegalMovesMarkers(moves);
+}
+function clearDots() {
+  board.removeLegalMovesMarkers();
+}
 
 // ---------- read ----------
 async function showLearn(ply, animate = true) {
@@ -195,41 +258,90 @@ async function showLearn(ply, animate = true) {
     const mv = new Chess(g.fen()).move(next.san);
     board.addArrow(mv.color === userColor ? ARROW_TYPE.success : ARROW_TYPE.secondary, mv.from, mv.to);
   }
-  setNote(state.ply);
+  setNote(p);
+  const atEnd = p === line().moves.length;
   setStatus(
-    state.ply === line().moves.length
-      ? "End of the line. Switch to Recite to play it from memory."
-      : next && g.turn() === userColor
-        ? "Your move. The green arrow shows it."
+    atEnd
+      ? "End of the line. Now try it from memory."
+      : g.turn() === userColor
+        ? "Your move. Play the green arrow on the board, or press forward."
         : "Your opponent's move. The grey arrow shows what to expect."
   );
+  $("after-read").hidden = !atEnd;
+  if (atEnd) stopAutoplay();
   renderMoves();
+}
+
+function learnMove(mv) {
+  const expected = line().moves[state.ply];
+  if (!expected) return false;
+  if (mv.san === expected.san) {
+    sfx.correct(0);
+    verdict(["That's the book move.", "Exactly right.", "Correct.", "Well played."][state.ply % 4], "good");
+    const target = state.ply + 1;
+    setTimeout(() => showLearn(target, false));
+    return true;
+  }
+  sfx.wrong();
+  verdict(`In this line the book plays ${expected.san}.`, "bad");
+  pulse($("board-wrap"), "shake");
+  return false;
+}
+
+function toggleAutoplay() {
+  if (state.autoplay) return stopAutoplay();
+  if (state.ply >= line().moves.length) showLearn(0, false);
+  const btn = $("autoplay");
+  btn.querySelector("use").setAttribute("href", "#i-pause");
+  btn.setAttribute("aria-label", "Pause");
+  btn.classList.add("on");
+  const token = state.token;
+  state.autoplay = setInterval(() => {
+    if (token !== state.token || state.ply >= line().moves.length) return stopAutoplay();
+    (state.game.turn() === userColor ? sfx.move : sfx.opponent)();
+    showLearn(state.ply + 1);
+  }, 1400);
+}
+function stopAutoplay() {
+  if (!state.autoplay) return;
+  clearInterval(state.autoplay);
+  state.autoplay = null;
+  const btn = $("autoplay");
+  btn.querySelector("use").setAttribute("href", "#i-play");
+  btn.setAttribute("aria-label", "Play through the line");
+  btn.classList.remove("on");
 }
 
 // ---------- recite ----------
 function startTrain() {
-  state.combo = 0;
-  renderHud();
+  state.token++;
+  setCombo(0);
   state.game = new Chess();
   state.ply = 0;
   state.mistakes = 0;
   state.missesThisMove = 0;
+  state.busy = false;
   $("after-train").hidden = true;
   clearAnnotations();
+  clearVerdict();
   board.setPosition(state.game.fen(), false);
   setNote(0);
   continueTrain();
 }
 
 async function playOpponent() {
+  const token = state.token;
   const m = line().moves[state.ply];
   state.busy = true;
   board.disableMoveInput();
-  await wait(420);
+  await wait(650);
+  if (token !== state.token) return;
   state.game.move(m.san);
   state.ply++;
   clearAnnotations();
+  sfx.opponent();
   await board.setPosition(state.game.fen(), true);
+  if (token !== state.token) return;
   markLastMove(state.game);
   setNote(state.ply);
   state.busy = false;
@@ -245,19 +357,13 @@ function continueTrain() {
   }
   state.missesThisMove = 0;
   setStatus(state.ply < 2 ? "Your move. Play the first move of this line." : "Your move. What does the book play here?");
-  board.enableMoveInput(onMoveInput, userColor === "w" ? COLOR.white : COLOR.black);
+  board.enableMoveInput(onInput, userColor === "w" ? COLOR.white : COLOR.black);
 }
 
-function onMoveInput(event) {
-  if (state.busy) return false;
-  if (event.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
+const PRAISE = ["Correct.", "Yes, exactly.", "That's the book move.", "Right.", "Spot on.", "Perfect."];
+
+function trainMove(mv) {
   const expected = line().moves[state.ply];
-  let mv;
-  try {
-    mv = new Chess(state.game.fen()).move({ from: event.squareFrom, to: event.squareTo, promotion: "q" });
-  } catch {
-    return false;
-  }
   if (mv.san === expected.san) {
     state.game.move(mv.san);
     state.ply++;
@@ -265,16 +371,21 @@ function onMoveInput(event) {
     board.disableMoveInput();
     const firstTry = state.missesThisMove === 0;
     if (firstTry) {
-      state.combo++;
+      setCombo(state.combo + 1);
       addXp(XP.move);
-      floatText($("board"), `+${XP.move} XP`, "good");
-      if (state.combo > 0 && state.combo % 10 === 0) toast(`<b>${state.combo} in a row!</b> Your memory is on fire.`, "gold");
+      floatText($("xp-chip"), `+${XP.move} XP`, "good");
+      if (state.tier >= 2) embers(state.tier * 6);
     }
     renderHud();
+    sfx.correct(state.combo);
     pulse($("combo"), "bump");
-    pulse(document.querySelector(".board-wrap"), "flash-good");
-    setStatus(["Correct.", "That's the book move.", "Right.", "Yes, exactly."][state.ply % 4], "good");
+    pulse($("board-wrap"), "flash-good");
+    setStatus("Your opponent is replying…");
+    const heat = state.tier >= 1 ? ` ${state.combo} in a row.` : "";
+    verdict(firstTry ? PRAISE[state.ply % PRAISE.length] + heat : "That's it. Keep going.", state.tier >= 2 ? "fire" : "good");
+    const token = state.token;
     setTimeout(async () => {
+      if (token !== state.token) return;
       await board.setPosition(state.game.fen(), false);
       markLastMove(state.game);
       setNote(state.ply);
@@ -285,14 +396,14 @@ function onMoveInput(event) {
   state.mistakes++;
   state.missesThisMove++;
   if (state.combo >= 3) floatText($("combo"), "Streak lost", "bad");
-  state.combo = 0;
-  renderHud();
-  pulse(document.querySelector(".board-wrap"), "shake");
+  setCombo(0);
+  sfx.wrong();
+  pulse($("board-wrap"), "shake");
   if (state.missesThisMove >= 2) {
     showHint();
-    setStatus(`${mv.san} is not the book move. Play the move the arrow shows.`, "bad");
+    verdict(`${mv.san} isn't the book move. Play the arrow.`, "bad");
   } else {
-    setStatus(`${mv.san} is not the book move. Try again.`, "bad");
+    verdict(`${mv.san} isn't the book move. Try again.`, "bad");
   }
   return false;
 }
@@ -313,27 +424,29 @@ function finishTrain() {
   const chapterDoneBefore = chapters[ci].lines.every((i) => isLearned(course.id, lines[i]));
   const p = recordRun(course.id, line(), state.mistakes);
   const day = practisedToday();
-  if (noteCombo(state.combo) && state.combo >= 6) setTimeout(() => toast(`New best streak: <b>${state.combo}</b> correct moves in a row.`), 400);
-  if (day.newDay && day.days >= 2) setTimeout(() => toast(`Day streak: <b>${day.days} days</b> in a row in the library.`), 600);
+  if (noteCombo(state.combo) && state.combo >= 6) setTimeout(() => toast(`New best streak: <b>${state.combo}</b> correct moves in a row.`), 500);
+  if (day.newDay && day.days >= 2) setTimeout(() => toast(`Day streak: <b>${day.days} days</b> in a row in the library.`), 700);
   if (state.mistakes === 0) {
     const gain = XP.clean + (wasSealed ? 0 : XP.firstSeal);
     addXp(gain);
     floatText($("status"), `+${gain} XP`, "gold");
-    setStatus(p.clean > 1 ? `Recited without a mistake, ${p.clean} times in a row.` : "Recited without a mistake. This line is now sealed.", "good");
+    setStatus(p.clean > 1 ? `Recited without a mistake, ${p.clean} times in a row.` : "Recited without a mistake. This line is now sealed.");
+    verdict(wasSealed ? "Line complete. No mistakes." : "Sealed! No mistakes.", "gold");
     if (!wasSealed) {
       stampSeal();
-      const after = totalSeals();
-      const r0 = rankFor(sealsBefore), r1 = rankFor(after);
-      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=6"), 900);
+      sfx.seal();
+      const r0 = rankFor(sealsBefore), r1 = rankFor(totalSeals());
+      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=7"), 900);
       if (!chapterDoneBefore && chapters[ci].lines.every((i) => isLearned(course.id, lines[i])))
-        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=6"), 1500);
+        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=7"), 1500);
       if (lines.every((l) => isLearned(course.id, l)))
-        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=6"), 2200);
+        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=7"), 2200);
     }
-    renderHud();
   } else {
-    setStatus(`Finished with ${state.mistakes} mistake${state.mistakes > 1 ? "s" : ""}. Recite it once more without a mistake to seal it.`, "bad");
+    setStatus(`Finished with ${state.mistakes} mistake${state.mistakes > 1 ? "s" : ""}. Recite it once more without a mistake to seal it.`);
+    verdict("Line complete. Try it once more without a mistake.", "bad");
   }
+  renderHud();
   $("after-train").hidden = false;
   renderHeader();
   renderContents();
@@ -354,36 +467,73 @@ function nextUnsealed() {
   return (state.lineIdx + 1) % lines.length;
 }
 
-// ---------- switching ----------
-function setStatus(text, tone = "") {
-  $("status").textContent = text;
-  $("status").className = `status ${tone}`;
+// ---------- one input handler for both modes ----------
+function onInput(event) {
+  if (state.busy) return false;
+  if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
+    if (state.mode === "learn") {
+      stopAutoplay();
+      if (state.ply >= line().moves.length) return false;
+      if (state.game.turn() !== userColor) {
+        verdict("Press forward to see your opponent's reply.", "info");
+        return false;
+      }
+    }
+    clearVerdict();
+    showDots(event.squareFrom);
+    return true;
+  }
+  if (event.type === INPUT_EVENT_TYPE.moveInputCanceled) {
+    clearDots();
+    return true;
+  }
+  if (event.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
+  clearDots();
+  let mv;
+  try {
+    mv = new Chess(state.game.fen()).move({ from: event.squareFrom, to: event.squareTo, promotion: "q" });
+  } catch {
+    return false; // not a legal move: the piece goes back
+  }
+  return state.mode === "learn" ? learnMove(mv) : trainMove(mv);
 }
 
+// ---------- switching ----------
 function updateUrl() {
   const u = new URL(location.href);
   u.searchParams.set("mode", state.mode);
   u.searchParams.set("line", state.lineIdx + 1);
   history.replaceState(null, "", u);
+  saveLast({ id: course.id, line: state.lineIdx + 1, mode: state.mode, name: course.name, title: line().title });
 }
 
 function setMode(mode) {
   state.mode = mode;
+  state.token++;
+  stopAutoplay();
   document.querySelectorAll("#mode-switch button").forEach((b) => {
     const on = b.dataset.mode === mode;
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", on);
   });
   $("read-controls").hidden = mode !== "learn";
-  $("hud").hidden = mode !== "train";
   $("train-controls").hidden = mode !== "train";
+  document.querySelector(".hud").classList.toggle("dim", mode !== "train");
   $("after-train").hidden = true;
+  $("after-read").hidden = true;
+  clearVerdict();
   board.disableMoveInput();
   if (mode === "train" && state.orientation !== course.color) flip();
   updateUrl();
   renderHeader();
-  if (mode === "learn") showLearn(0, false);
-  else startTrain();
+  if (mode === "learn") {
+    setCombo(0);
+    state.busy = false;
+    showLearn(0, false);
+    board.enableMoveInput(onInput, userColor === "w" ? COLOR.white : COLOR.black);
+  } else {
+    startTrain();
+  }
 }
 
 function setLine(i, scroll = true) {
@@ -391,7 +541,8 @@ function setLine(i, scroll = true) {
   pulse($("leaf"), "turn");
   renderContents();
   setMode(state.mode);
-  if (scroll && window.innerWidth < 900) document.querySelector(".spread").scrollIntoView({ behavior: "smooth" });
+  const top = document.querySelector(".spread").getBoundingClientRect().top;
+  if (scroll && (top < -40 || top > window.innerHeight * 0.6)) document.querySelector(".spread").scrollIntoView({ behavior: "smooth" });
 }
 
 function flip() {
@@ -401,21 +552,32 @@ function flip() {
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function renderSound() {
+  const m = isMuted();
+  $("sound").querySelector("use").setAttribute("href", m ? "#i-mute" : "#i-sound");
+  $("sound").setAttribute("aria-label", m ? "Sound off" : "Sound on");
+}
+
 // ---------- events ----------
-$("first").onclick = () => showLearn(0);
-$("prev").onclick = () => showLearn(state.ply - 1);
-$("next").onclick = () => showLearn(state.ply + 1);
-$("last").onclick = () => showLearn(line().moves.length);
+const step = (fn) => () => { stopAutoplay(); clearVerdict(); fn(); };
+$("first").onclick = step(() => showLearn(0));
+$("prev").onclick = step(() => showLearn(state.ply - 1));
+$("next").onclick = step(() => { if (state.ply < line().moves.length) (state.game.turn() === userColor ? sfx.move : sfx.opponent)(); showLearn(state.ply + 1); });
+$("last").onclick = step(() => showLearn(line().moves.length));
 $("flip").onclick = flip;
+$("autoplay").onclick = () => { clearVerdict(); toggleAutoplay(); };
+$("sound").onclick = () => { setMuted(!isMuted()); renderSound(); if (!isMuted()) sfx.correct(0); };
 $("hint").onclick = () => {
-  if (state.mode !== "train" || state.ply >= line().moves.length) return;
-  if (state.missesThisMove < 2) state.mistakes++;
+  if (state.mode !== "train" || state.ply >= line().moves.length || state.busy) return;
+  if (state.missesThisMove < 2) { state.mistakes++; setCombo(0); }
   state.missesThisMove = 2;
   showHint();
-  setStatus("Play the move the arrow shows.");
+  verdict("Play the move the arrow shows.", "info");
 };
 $("restart").onclick = startTrain;
 $("again").onclick = startTrain;
+$("go-recite").onclick = () => setMode("train");
+$("read-next").onclick = () => setLine((state.lineIdx + 1) % lines.length);
 $("next-line").onclick = () => setLine(nextUnsealed());
 $("filter").addEventListener("input", renderContents);
 $("reset-progress").onclick = () => {
@@ -435,17 +597,19 @@ $("chapters").addEventListener("click", (e) => {
 });
 $("moves").addEventListener("click", (e) => {
   const b = e.target.closest(".mv[data-ply]");
-  if (b && state.mode === "learn") showLearn(+b.dataset.ply);
+  if (b && state.mode === "learn") { stopAutoplay(); clearVerdict(); showLearn(+b.dataset.ply); }
 });
 document.addEventListener("keydown", (e) => {
   if (state.mode !== "learn" || e.target.matches("input, textarea")) return;
-  if (e.key === "ArrowRight") { showLearn(state.ply + 1); e.preventDefault(); }
-  if (e.key === "ArrowLeft") { showLearn(state.ply - 1); e.preventDefault(); }
-  if (e.key === "Home") showLearn(0);
-  if (e.key === "End") showLearn(line().moves.length);
+  if (e.key === "ArrowRight") { $("next").click(); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { $("prev").click(); e.preventDefault(); }
+  if (e.key === "Home") $("first").click();
+  if (e.key === "End") $("last").click();
+  if (e.key === " ") { $("autoplay").click(); e.preventDefault(); }
 });
 
 // ---------- start ----------
+renderSound();
 loadLines(course)
   .then((data) => {
     prepare(data);
@@ -454,5 +618,5 @@ loadLines(course)
     setLine(start, false);
   })
   .catch((err) => {
-    setStatus(`${err.message}. Check your connection and reload the page.`, "bad");
+    setStatus(`${err.message}. Check your connection and reload the page.`);
   });
