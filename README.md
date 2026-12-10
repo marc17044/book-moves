@@ -2,7 +2,7 @@
 
 A free website for learning chess openings for White and Black. Pick an opening, step through its main lines with a short explanation for every key move, then drill them on the board until the moves come automatically.
 
-**Live site:** https://YOUR-USERNAME.github.io/book-moves/
+**Live site:** https://marc17044.github.io/book-moves/
 
 ## Openings
 
