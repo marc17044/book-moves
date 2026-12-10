@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Moves: learn chess openings for White and Black</title>
+  <meta name="description" content="A free site for learning chess openings. Step through the main lines with clear explanations, then drill them on the board until they stick.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <span>Book Moves</span>
+    </a>
+    <nav>
+      <a href="#courses">Openings</a>
+      <a href="#start-here">Where to start</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Free chess opening trainer</p>
+        <h1>Learn your openings,<br>one line at a time.</h1>
+        <p class="lede">Pick an opening for White or Black, step through the main lines with a short explanation for every key move, then drill them on the board until the right move comes automatically.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#courses">Browse openings</a>
+          <a class="btn ghost" href="#start-here">Which one first?</a>
+        </div>
+      </div>
+      <div class="hero-board-wrap">
+        <div id="hero-board" class="hero-board" aria-label="Chessboard showing the Italian Game"></div>
+        <p class="hero-caption">The Italian Game after 3.Bc4</p>
+      </div>
+    </section>
+
+    <section id="courses" class="courses">
+      <div class="section-head">
+        <h2>Openings</h2>
+        <div class="filters" role="toolbar" aria-label="Filter openings">
+          <div class="seg" id="color-filter">
+            <button data-color="all" class="active">All</button>
+            <button data-color="white">For White</button>
+            <button data-color="black">For Black</button>
+          </div>
+          <input id="search" type="search" placeholder="Search openings…" aria-label="Search openings">
+        </div>
+      </div>
+      <div id="course-grid" class="course-grid"></div>
+      <p id="no-results" class="muted" hidden>No openings match your search.</p>
+    </section>
+
+    <section id="start-here" class="start-here">
+      <h2>Which opening should you learn first?</h2>
+      <div class="two-col">
+        <div class="pick white-pick">
+          <h3><span class="dot white"></span>With White</h3>
+          <p>Start with the <a href="course.html?id=italian">Italian Game</a> if you play 1.e4. It teaches the basics every player needs: fight for the centre, develop quickly and castle. If you prefer 1.d4, the <a href="course.html?id=london">London System</a> gives you the same solid set-up in almost every game.</p>
+        </div>
+        <div class="pick black-pick">
+          <h3><span class="dot black"></span>With Black</h3>
+          <p>You need one answer to 1.e4 and one to 1.d4. The <a href="course.html?id=caro-kann">Caro-Kann</a> and the <a href="course.html?id=qgd">Queen's Gambit Declined</a> are both solid, easy to understand and built on the same idea: put a pawn on d5 and hold the centre.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span>1</span><h3>Learn</h3><p>Step through each line move by move. Arrows show the next move and a short note explains the idea behind it.</p></li>
+        <li><span>2</span><h3>Train</h3><p>The board plays your opponent's moves. You find yours. A wrong move bounces back, and after two misses you get a hint.</p></li>
+        <li><span>3</span><h3>Repeat</h3><p>Play a line without mistakes and it's marked as learned. Your progress is saved in this browser, with no account needed.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Book Moves is a free, open-source project. Board by <a href="https://github.com/shaack/cm-chessboard">cm-chessboard</a>, rules by <a href="https://github.com/jhlywa/chess.js">chess.js</a>, pieces from Wikimedia Commons (CC BY-SA 3.0).</p>
+  </footer>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

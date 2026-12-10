@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Moves</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/markers/markers.css">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/arrows/arrows.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="course-page">
+  <header class="site-header">
+    <a class="brand" href="./">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <span>Book Moves</span>
+    </a>
+    <nav>
+      <a href="./#courses">All openings</a>
+    </nav>
+  </header>
+
+  <main class="course" id="course">
+    <div class="course-head">
+      <div>
+        <div class="tags" id="course-tags"></div>
+        <h1 id="course-name"></h1>
+        <p id="course-intro" class="lede small"></p>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="board-col">
+        <div id="board" class="board"></div>
+        <div class="controls" id="learn-controls">
+          <button id="first" aria-label="Go to start" title="Start (Home)">⏮</button>
+          <button id="prev" aria-label="Previous move" title="Back (←)">◀</button>
+          <button id="next" aria-label="Next move" title="Forward (→)">▶</button>
+          <button id="last" aria-label="Go to end" title="End (End)">⏭</button>
+          <button id="flip" aria-label="Flip board" title="Flip board">⇅</button>
+        </div>
+        <div class="controls" id="train-controls" hidden>
+          <button id="hint" class="wide">Show hint</button>
+          <button id="restart" class="wide">Restart line</button>
+        </div>
+      </section>
+
+      <section class="side-col">
+        <div class="seg mode-switch" id="mode-switch" role="tablist">
+          <button data-mode="learn" role="tab">Learn</button>
+          <button data-mode="train" role="tab">Train</button>
+        </div>
+
+        <div class="panel" id="status-panel">
+          <h2 id="line-name"></h2>
+          <p id="status" class="status" aria-live="polite"></p>
+          <div id="note" class="note" aria-live="polite"></div>
+          <div id="after-train" class="after-train" hidden>
+            <button class="btn primary" id="next-line">Next line</button>
+            <button class="btn ghost" id="again">Again</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Moves</h3>
+          <ol id="moves" class="moves"></ol>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title-row">
+            <h3 class="panel-title">Lines <span id="line-count" class="muted"></span></h3>
+            <button id="reset-progress" class="link-btn">Reset progress</button>
+          </div>
+          <ul id="lines" class="lines"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="not-found" class="course" hidden>
+    <h1>Opening not found</h1>
+    <p><a href="./">Back to all openings</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Tip: use the ← and → keys to step through moves in Learn mode.</p>
+  </footer>
+
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>
