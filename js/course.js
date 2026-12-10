@@ -1,9 +1,10 @@
 import { Chess } from "../vendor/chess.js";
-import { getCourse, loadLines, ROMAN } from "./openings.js";
+import { getCourse, loadLines, ROMAN } from "./openings.js?v=5";
 import {
   makeBoard, COLOR, INPUT_EVENT_TYPE, MARKER_TYPE, ARROW_TYPE,
   isLearned, recordRun, resetCourse, esc, moveLabel, movesText, learnedCount,
-} from "./shared.js";
+} from "./shared.js?v=5";
+import { addXp, practisedToday, noteCombo, stats, toast, floatText, pulse, XP, rankFor, totalSeals } from "./game.js?v=5";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -16,8 +17,9 @@ if (!course) {
 
 document.title = `${course.name} | Book Moves`;
 $("course-name").textContent = course.name;
-$("course-sub").textContent = `For ${course.color === "white" ? "White" : "Black"}, ${course.firstMove}. ${course.intro}`;
-$("crest").src = `assets/crest-${course.id}.png`;
+$("course-sub").textContent = `For ${course.color === "white" ? "White" : "Black"}, ${course.firstMove}. ${course.summary}`;
+$("course-intro").textContent = course.intro;
+$("crest").src = `assets/crest-${course.id}.png?v=5`;
 
 const userColor = course.color === "white" ? "w" : "b";
 const board = makeBoard($("board"), { orientation: course.color });
@@ -34,7 +36,14 @@ const state = {
   missesThisMove: 0,
   busy: false,
   orientation: course.color,
+  combo: 0,
 };
+
+function renderHud() {
+  $("combo").querySelector("b").textContent = state.combo;
+  $("combo").classList.toggle("hot", state.combo >= 5);
+  $("xp-chip").querySelector("b").textContent = stats().xp;
+}
 
 // ---------- data ----------
 function prepare(data) {
@@ -87,7 +96,8 @@ const chapterOf = (i) => chapters.findIndex((c) => c.lines.includes(i));
 function renderContents() {
   const q = $("filter").value.trim().toLowerCase();
   const n = learnedCount(course.id);
-  $("tally").textContent = `${lines.length} lines in ${chapters.length} chapters. ${n ? `${n} sealed.` : "None sealed yet."}`;
+  $("tally").textContent = `${n} of ${lines.length} lines sealed, in ${chapters.length} chapters`;
+  $("book-meter").style.width = `${(n / lines.length) * 100}%`;
   $("chapters").innerHTML = chapters
     .map((ch, ci) => {
       const items = ch.lines.filter((i) => {
@@ -146,7 +156,7 @@ function renderMoves() {
 function setNote(ply) {
   const m = line().moves[ply - 1];
   if (!m) {
-    $("note").innerHTML = state.mode === "learn" ? `<p class="hint-text">Press ▶ or the → key to play the first move.</p>` : "";
+    $("note").innerHTML = state.mode === "learn" ? `<p class="hint-text">Press the forward button, or the right arrow key, to play the first move.</p>` : "";
     return;
   }
   $("note").innerHTML = `<p><b>${esc(moveLabel(ply - 1, m.san))}</b> ${esc(m.note || "")}</p>`;
@@ -190,7 +200,7 @@ async function showLearn(ply, animate = true) {
     state.ply === line().moves.length
       ? "End of the line. Switch to Recite to play it from memory."
       : next && g.turn() === userColor
-        ? "Your move. The gold arrow shows it."
+        ? "Your move. The green arrow shows it."
         : "Your opponent's move. The grey arrow shows what to expect."
   );
   renderMoves();
@@ -198,6 +208,8 @@ async function showLearn(ply, animate = true) {
 
 // ---------- recite ----------
 function startTrain() {
+  state.combo = 0;
+  renderHud();
   state.game = new Chess();
   state.ply = 0;
   state.mistakes = 0;
@@ -251,7 +263,17 @@ function onMoveInput(event) {
     state.ply++;
     clearAnnotations();
     board.disableMoveInput();
-    setStatus("Correct.", "good");
+    const firstTry = state.missesThisMove === 0;
+    if (firstTry) {
+      state.combo++;
+      addXp(XP.move);
+      floatText($("board"), `+${XP.move} XP`, "good");
+      if (state.combo > 0 && state.combo % 10 === 0) toast(`<b>${state.combo} in a row!</b> Your memory is on fire.`, "gold");
+    }
+    renderHud();
+    pulse($("combo"), "bump");
+    pulse(document.querySelector(".board-wrap"), "flash-good");
+    setStatus(["Correct.", "That's the book move.", "Right.", "Yes, exactly."][state.ply % 4], "good");
     setTimeout(async () => {
       await board.setPosition(state.game.fen(), false);
       markLastMove(state.game);
@@ -262,6 +284,10 @@ function onMoveInput(event) {
   }
   state.mistakes++;
   state.missesThisMove++;
+  if (state.combo >= 3) floatText($("combo"), "Streak lost", "bad");
+  state.combo = 0;
+  renderHud();
+  pulse(document.querySelector(".board-wrap"), "shake");
   if (state.missesThisMove >= 2) {
     showHint();
     setStatus(`${mv.san} is not the book move. Play the move the arrow shows.`, "bad");
@@ -281,15 +307,43 @@ function showHint() {
 
 function finishTrain() {
   board.disableMoveInput();
+  const wasSealed = isLearned(course.id, line());
+  const sealsBefore = totalSeals();
+  const ci = chapterOf(state.lineIdx);
+  const chapterDoneBefore = chapters[ci].lines.every((i) => isLearned(course.id, lines[i]));
   const p = recordRun(course.id, line(), state.mistakes);
+  const day = practisedToday();
+  if (noteCombo(state.combo) && state.combo >= 6) setTimeout(() => toast(`New best streak: <b>${state.combo}</b> correct moves in a row.`), 400);
+  if (day.newDay && day.days >= 2) setTimeout(() => toast(`Day streak: <b>${day.days} days</b> in a row in the library.`), 600);
   if (state.mistakes === 0) {
+    const gain = XP.clean + (wasSealed ? 0 : XP.firstSeal);
+    addXp(gain);
+    floatText($("status"), `+${gain} XP`, "gold");
     setStatus(p.clean > 1 ? `Recited without a mistake, ${p.clean} times in a row.` : "Recited without a mistake. This line is now sealed.", "good");
+    if (!wasSealed) {
+      stampSeal();
+      const after = totalSeals();
+      const r0 = rankFor(sealsBefore), r1 = rankFor(after);
+      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=5"), 900);
+      if (!chapterDoneBefore && chapters[ci].lines.every((i) => isLearned(course.id, lines[i])))
+        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=5"), 1500);
+      if (lines.every((l) => isLearned(course.id, l)))
+        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=5"), 2200);
+    }
+    renderHud();
   } else {
     setStatus(`Finished with ${state.mistakes} mistake${state.mistakes > 1 ? "s" : ""}. Recite it once more without a mistake to seal it.`, "bad");
   }
   $("after-train").hidden = false;
   renderHeader();
   renderContents();
+}
+
+function stampSeal() {
+  const seal = $("seal-big");
+  if (!seal) return;
+  seal.hidden = false;
+  pulse(seal, "stamp");
 }
 
 function nextUnsealed() {
@@ -321,6 +375,7 @@ function setMode(mode) {
     b.setAttribute("aria-selected", on);
   });
   $("read-controls").hidden = mode !== "learn";
+  $("hud").hidden = mode !== "train";
   $("train-controls").hidden = mode !== "train";
   $("after-train").hidden = true;
   board.disableMoveInput();
@@ -333,6 +388,7 @@ function setMode(mode) {
 
 function setLine(i, scroll = true) {
   state.lineIdx = i;
+  pulse($("leaf"), "turn");
   renderContents();
   setMode(state.mode);
   if (scroll && window.innerWidth < 900) document.querySelector(".spread").scrollIntoView({ behavior: "smooth" });

@@ -17,9 +17,9 @@ Each book is split into chapters (for example, *Two Knights: 4.Ng5 d5* or *Advan
 
 ## How it works
 
-- **Read:** step through a line with ◀ ▶ or the arrow keys. A gold arrow shows your next move, a grey arrow your opponent's.
+- **Read:** step through a line with the buttons or the arrow keys. A green arrow shows your next move, a grey arrow your opponent's.
 - **Recite:** the board plays your opponent. You play your moves from memory. A wrong move bounces back; after two misses the book shows the move.
-- **Seals:** a line counts as learned after one run with no mistakes. Seals are saved in your browser (no account needed).
+- **Seals and ranks:** a line counts as learned after one run with no mistakes. Correct moves earn XP, streaks and seals raise your rank from Visitor to Grandmaster of the Library. Progress is saved in your browser (no account needed).
 
 ## Where the lines come from
 

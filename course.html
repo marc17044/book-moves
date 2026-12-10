@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#14231c">
   <title>Book Moves</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css">
-  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/markers/markers.css">
-  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/arrows/arrows.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css?v=5">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/markers/markers.css?v=5">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/arrows/arrows.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body class="reading">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M16 5v14L6 12z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M8 5v14l10-7z"/></symbol>
+    <symbol id="i-last" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 3 3 7.5h3V17h2V7.5h3zM17 21l4-4.5h-3V7h-2v9.5h-3z"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 21h6v-1.5H9zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></symbol>
+  </svg>
+
   <header class="masthead">
     <a class="brand" href="./">
-      <img class="asset brand-mark" src="assets/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('img'),{src:'favicon.svg',className:'brand-mark',alt:''}))">
+      <img class="brand-mark" src="assets/logo.png?v=5" alt="" width="44" height="44">
       <span>Book Moves</span>
     </a>
     <nav><a href="./#shelf">Back to the shelf</a></nav>
@@ -24,53 +36,68 @@
 
   <main id="course">
     <header class="title-page">
-      <img id="crest" class="asset crest-lg" alt="" onerror="this.remove()">
-      <div>
+      <img id="crest" class="crest-lg" alt="" width="96" height="96">
+      <div class="title-text">
         <h1 id="course-name"></h1>
         <p id="course-sub" class="sub"></p>
+        <details class="about">
+          <summary>About this book</summary>
+          <p id="course-intro"></p>
+        </details>
       </div>
     </header>
 
     <div class="spread">
       <section class="page left-page">
-        <div id="board" class="board"></div>
+        <div class="board-wrap"><div id="board" class="board"></div></div>
         <div class="controls" id="read-controls">
-          <button id="first" aria-label="Go to start" title="Start (Home)">⏮</button>
-          <button id="prev" aria-label="Previous move" title="Back (←)">◀</button>
-          <button id="next" aria-label="Next move" title="Forward (→)">▶</button>
-          <button id="last" aria-label="Go to end" title="End (End)">⏭</button>
-          <button id="flip" aria-label="Flip board" title="Flip board">⇅</button>
+          <button id="first" aria-label="Go to the start" title="Start (Home key)"><svg><use href="#i-first"/></svg></button>
+          <button id="prev" aria-label="Previous move" title="Back (left arrow key)"><svg><use href="#i-prev"/></svg></button>
+          <button id="next" class="main" aria-label="Next move" title="Forward (right arrow key)"><svg><use href="#i-next"/></svg></button>
+          <button id="last" aria-label="Go to the end" title="End (End key)"><svg><use href="#i-last"/></svg></button>
+          <button id="flip" aria-label="Flip the board" title="Flip the board"><svg><use href="#i-flip"/></svg></button>
         </div>
         <div class="controls" id="train-controls" hidden>
-          <button id="hint" class="wide">Show the move</button>
-          <button id="restart" class="wide">Start the line again</button>
+          <button id="hint" class="wide"><svg><use href="#i-hint"/></svg> Show the move</button>
+          <button id="restart" class="wide"><svg><use href="#i-again"/></svg> Start again</button>
         </div>
       </section>
 
       <section class="page right-page">
-        <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Mode">
-          <button data-mode="learn" role="tab">Read</button>
-          <button data-mode="train" role="tab">Recite</button>
+        <div class="page-top">
+          <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Mode">
+            <button data-mode="learn" role="tab">Read</button>
+            <button data-mode="train" role="tab">Recite</button>
+          </div>
+          <div class="hud" id="hud" aria-live="polite">
+            <span class="chip combo" id="combo" title="Correct moves in a row">Streak <b>0</b></span>
+            <span class="chip xp-chip" id="xp-chip" title="Your XP">XP <b>0</b></span>
+          </div>
         </div>
-        <p id="chapter-label" class="chapter-label"></p>
-        <h2 id="line-name"></h2>
-        <p id="line-moves" class="line-moves"></p>
-        <p id="status" class="status" aria-live="polite"></p>
-        <div id="note" class="note" aria-live="polite"></div>
-        <div id="after-train" class="after-train" hidden>
-          <button class="btn primary" id="next-line">Next unsealed line</button>
-          <button class="btn" id="again">Recite again</button>
+        <div id="leaf" class="leaf">
+          <p id="chapter-label" class="chapter-label"></p>
+          <h2 id="line-name"></h2>
+          <p id="line-moves" class="line-moves"></p>
+          <p id="status" class="status" aria-live="polite"></p>
+          <div id="note" class="note" aria-live="polite"></div>
+          <div id="after-train" class="after-train" hidden>
+            <button class="btn primary" id="next-line">Next unsealed line</button>
+            <button class="btn" id="again">Recite again</button>
+          </div>
+          <ol id="moves" class="moves" aria-label="Moves of this line"></ol>
         </div>
-        <ol id="moves" class="moves" aria-label="Moves of this line"></ol>
-        <img class="asset seal-big" id="seal-big" src="assets/seal-learned.png" alt="Sealed: learned" hidden onerror="this.remove()">
+        <img class="seal-big" id="seal-big" src="assets/seal-learned.png?v=5" alt="Sealed: you know this line" hidden>
       </section>
     </div>
 
     <section class="contents" aria-labelledby="contents-title">
       <div class="contents-head">
         <h2 id="contents-title">Contents</h2>
-        <p id="tally" class="tally-line"></p>
-        <input id="filter" type="search" placeholder="Find a line, for example Fried Liver or Nxd5" aria-label="Find a line">
+        <div class="book-progress">
+          <p id="tally" class="tally-line"></p>
+          <div class="meter big"><i id="book-meter"></i></div>
+        </div>
+        <input id="filter" type="search" placeholder="Find a line: Fried Liver, Nxd5…" aria-label="Find a line">
         <button id="reset-progress" class="link-btn">Clear my seals</button>
       </div>
       <div id="chapters" class="chapters"></div>
@@ -83,9 +110,9 @@
   </main>
 
   <footer class="colophon">
-    <p>In Read mode, use the ← and → keys to turn through the moves.</p>
+    <p>In Read mode, the left and right arrow keys turn through the moves.</p>
   </footer>
 
-  <script type="module" src="js/course.js"></script>
+  <script type="module" src="js/course.js?v=5"></script>
 </body>
 </html>

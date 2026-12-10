@@ -1,7 +1,27 @@
 import { Chess } from "../vendor/chess.js";
-import { COURSES, loadLines } from "./openings.js";
-import { makeBoard, learnedCount, esc } from "./shared.js";
+import { COURSES, loadLines } from "./openings.js?v=5";
+import { makeBoard, learnedCount, esc } from "./shared.js?v=5";
+import { stats, level, rankFor, totalSeals } from "./game.js?v=5";
 
+// ---- library card ----
+function renderCard() {
+  const s = stats();
+  const seals = totalSeals();
+  const r = rankFor(seals);
+  const lv = level(s.xp);
+  document.getElementById("rank").textContent = r.name;
+  document.getElementById("stat-seals").textContent = seals;
+  document.getElementById("stat-days").textContent = s.days;
+  document.getElementById("stat-level").textContent = lv.level;
+  document.getElementById("xp-fill").style.width = `${(lv.into / lv.need) * 100}%`;
+  document.getElementById("xp-text").textContent = `${lv.into} / ${lv.need} XP to level ${lv.level + 1}`;
+  document.getElementById("rank-next").textContent = r.next
+    ? `${r.next.seals - seals} more seal${r.next.seals - seals === 1 ? "" : "s"} to become ${/^[AEIOU]/.test(r.next.name) ? "an" : "a"} ${r.next.name}.`
+    : "You hold the highest rank in the library.";
+}
+renderCard();
+
+// ---- shelf ----
 const books = document.getElementById("books");
 let filter = "all";
 
@@ -9,20 +29,23 @@ function render() {
   const list = COURSES.filter((c) => filter === "all" || c.color === filter);
   books.innerHTML = list
     .map(
-      (c) => `
-    <article class="book ${c.color}" data-id="${c.id}">
+      (c, i) => `
+    <article class="book ${c.color}" style="--i:${i}">
       <a class="cover" href="course.html?id=${c.id}" aria-label="Open ${esc(c.name)}">
         <span class="ribbon" aria-hidden="true"></span>
         <span class="frontis">
-          <img class="asset crest" src="assets/crest-${c.id}.png" alt="" onerror="this.remove()">
+          <img class="crest" src="assets/crest-${c.id}.png?v=5" alt="">
           <span class="mini-board" data-id="${c.id}"></span>
         </span>
         <span class="title">${esc(c.name)}</span>
-        <span class="side">For ${c.color === "white" ? "White" : "Black"}, ${esc(c.firstMove)}</span>
-        <span class="tally" data-tally="${c.id}">&nbsp;</span>
+        <span class="plate">
+          <span class="side">For ${c.color === "white" ? "White" : "Black"}, ${esc(c.firstMove)}</span>
+          <span class="tally" data-tally="${c.id}">100 lines</span>
+          <span class="meter" aria-hidden="true"><i></i></span>
+        </span>
       </a>
       <p class="blurb">${esc(c.summary)}</p>
-      <p class="book-links"><a href="course.html?id=${c.id}">Read</a> <a href="course.html?id=${c.id}&mode=train">Recite</a></p>
+      <p class="book-links"><a class="btn small" href="course.html?id=${c.id}">Read</a> <a class="btn small primary" href="course.html?id=${c.id}&mode=train">Recite</a></p>
     </article>`
     )
     .join("");
@@ -36,8 +59,10 @@ function render() {
     const tally = books.querySelector(`[data-tally="${c.id}"]`);
     if (lines && tally) {
       const n = learnedCount(c.id);
-      tally.textContent = n ? `${n} of ${lines.length} lines sealed` : `${lines.length} lines`;
-      el.closest(".book").style.setProperty("--progress", n / lines.length);
+      tally.textContent = n ? `${n} of ${lines.length} sealed` : `${lines.length} lines`;
+      const book = el.closest(".book");
+      book.style.setProperty("--progress", n / lines.length);
+      book.querySelector(".meter i").style.width = `${(n / lines.length) * 100}%`;
     }
   });
 }

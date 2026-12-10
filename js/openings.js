@@ -59,7 +59,7 @@ export function getCourse(id) {
 const cache = {};
 export async function loadLines(course) {
   if (!cache[course.id]) {
-    const url = new URL(`../data/${course.id}.json`, import.meta.url);
+    const url = new URL(`../data/${course.id}.json?v=5`, import.meta.url);
     cache[course.id] = fetch(url).then((r) => {
       if (!r.ok) throw new Error(`Could not load ${course.name} (${r.status})`);
       return r.json();
