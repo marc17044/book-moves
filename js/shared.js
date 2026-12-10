@@ -17,7 +17,11 @@ export function makeBoard(el, { fen = FEN.start, orientation = "white", interact
     position: fen,
     orientation: orientation === "black" ? COLOR.black : COLOR.white,
     assetsUrl: ASSETS,
-    style: { cssClass: "library", showCoordinates: interactive, animationDuration: animation },
+    style: {
+      cssClass: "library", showCoordinates: interactive, animationDuration: animation,
+      // Vector pieces (Wikimedia "Cburnett" set). Tested under Chrome's auto dark mode: black stays black.
+      pieces: { file: "pieces/standard.svg?v=6", tileSize: 40 },
+    },
     extensions,
   });
 }

@@ -1,7 +1,7 @@
 import { Chess } from "../vendor/chess.js";
-import { COURSES, loadLines } from "./openings.js?v=5";
-import { makeBoard, learnedCount, esc } from "./shared.js?v=5";
-import { stats, level, rankFor, totalSeals } from "./game.js?v=5";
+import { COURSES, loadLines } from "./openings.js?v=6";
+import { makeBoard, learnedCount, esc } from "./shared.js?v=6";
+import { stats, level, rankFor, totalSeals } from "./game.js?v=6";
 
 // ---- library card ----
 function renderCard() {
@@ -34,7 +34,7 @@ function render() {
       <a class="cover" href="course.html?id=${c.id}" aria-label="Open ${esc(c.name)}">
         <span class="ribbon" aria-hidden="true"></span>
         <span class="frontis">
-          <img class="crest" src="assets/crest-${c.id}.png?v=5" alt="">
+          <img class="crest" src="assets/crest-${c.id}.png?v=6" alt="">
           <span class="mini-board" data-id="${c.id}"></span>
         </span>
         <span class="title">${esc(c.name)}</span>

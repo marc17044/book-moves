@@ -1,10 +1,10 @@
 import { Chess } from "../vendor/chess.js";
-import { getCourse, loadLines, ROMAN } from "./openings.js?v=5";
+import { getCourse, loadLines, ROMAN } from "./openings.js?v=6";
 import {
   makeBoard, COLOR, INPUT_EVENT_TYPE, MARKER_TYPE, ARROW_TYPE,
   isLearned, recordRun, resetCourse, esc, moveLabel, movesText, learnedCount,
-} from "./shared.js?v=5";
-import { addXp, practisedToday, noteCombo, stats, toast, floatText, pulse, XP, rankFor, totalSeals } from "./game.js?v=5";
+} from "./shared.js?v=6";
+import { addXp, practisedToday, noteCombo, stats, toast, floatText, pulse, XP, rankFor, totalSeals } from "./game.js?v=6";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -19,7 +19,7 @@ document.title = `${course.name} | Book Moves`;
 $("course-name").textContent = course.name;
 $("course-sub").textContent = `For ${course.color === "white" ? "White" : "Black"}, ${course.firstMove}. ${course.summary}`;
 $("course-intro").textContent = course.intro;
-$("crest").src = `assets/crest-${course.id}.png?v=5`;
+$("crest").src = `assets/crest-${course.id}.png?v=6`;
 
 const userColor = course.color === "white" ? "w" : "b";
 const board = makeBoard($("board"), { orientation: course.color });
@@ -324,11 +324,11 @@ function finishTrain() {
       stampSeal();
       const after = totalSeals();
       const r0 = rankFor(sealsBefore), r1 = rankFor(after);
-      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=5"), 900);
+      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=6"), 900);
       if (!chapterDoneBefore && chapters[ci].lines.every((i) => isLearned(course.id, lines[i])))
-        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=5"), 1500);
+        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=6"), 1500);
       if (lines.every((l) => isLearned(course.id, l)))
-        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=5"), 2200);
+        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=6"), 2200);
     }
     renderHud();
   } else {
