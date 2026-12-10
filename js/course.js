@@ -1,35 +1,34 @@
 import { Chess } from "../vendor/chess.js";
-import { getCourse, parsePgn } from "./openings.js";
+import { getCourse, loadLines, ROMAN } from "./openings.js";
 import {
   makeBoard, COLOR, INPUT_EVENT_TYPE, MARKER_TYPE, ARROW_TYPE,
-  isLearned, recordRun, resetCourse, esc, moveLabel,
+  isLearned, recordRun, resetCourse, esc, moveLabel, movesText, learnedCount,
 } from "./shared.js";
 
+const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const course = getCourse(params.get("id"));
-
 if (!course) {
-  document.getElementById("course").hidden = true;
-  document.getElementById("not-found").hidden = false;
+  $("course").hidden = true;
+  $("not-found").hidden = false;
   throw new Error("Unknown course");
 }
 
-document.title = `${course.name} · Book Moves`;
-const $ = (id) => document.getElementById(id);
+document.title = `${course.name} | Book Moves`;
 $("course-name").textContent = course.name;
-$("course-intro").textContent = course.intro;
-$("course-tags").innerHTML = `
-  <span class="tag ${course.color}">${course.color === "white" ? "For White" : "For Black"}</span>
-  <span class="tag">${esc(course.firstMove)}</span>
-  <span class="tag">${esc(course.level)}</span>`;
+$("course-sub").textContent = `For ${course.color === "white" ? "White" : "Black"}, ${course.firstMove}. ${course.intro}`;
+$("crest").src = `assets/crest-${course.id}.png`;
 
-const lines = course.lines.map((l) => ({ name: l.name, moves: parsePgn(l.pgn) }));
 const userColor = course.color === "white" ? "w" : "b";
+const board = makeBoard($("board"), { orientation: course.color });
+
+let lines = [];
+let chapters = []; // [{name, lines:[index]}]
 
 const state = {
   mode: params.get("mode") === "train" ? "train" : "learn",
-  lineIdx: Math.min(Math.max(parseInt(params.get("line") || "1", 10) - 1, 0), lines.length - 1),
-  ply: 0, // learn: number of moves shown; train: number of moves played
+  lineIdx: 0,
+  ply: 0,
   game: new Chess(),
   mistakes: 0,
   missesThisMove: 0,
@@ -37,107 +36,167 @@ const state = {
   orientation: course.color,
 };
 
-const board = makeBoard($("board"), { orientation: course.color });
-
-// ---------- rendering ----------
-function line() {
-  return lines[state.lineIdx];
+// ---------- data ----------
+function prepare(data) {
+  lines = data;
+  const byName = new Map();
+  lines.forEach((l, i) => {
+    if (!byName.has(l.chapter)) byName.set(l.chapter, []);
+    byName.get(l.chapter).push(i);
+    // Where this line first differs from every earlier line: that's what makes it "this line".
+    let split = 0;
+    for (let j = 0; j < i; j++) {
+      let k = 0;
+      while (k < l.moves.length && lines[j].moves[k]?.san === l.moves[k].san) k++;
+      split = Math.max(split, k);
+    }
+    l.split = Math.min(split, l.moves.length - 1);
+    // "Advance Variation, Short Variation" -> "Short Variation"; the chapter already says "Advance".
+    const parts = l.name.split(", ");
+    l.title = parts.length > 1 ? parts.slice(1).join(", ") : l.name;
+  });
+  chapters = [...byName].map(([name, idx]) => ({ name, lines: idx }));
+  // Where several lines in a chapter share a name, name them by the moves that set them apart.
+  for (const ch of chapters) {
+    const count = {};
+    ch.lines.forEach((i) => (count[lines[i].title] = (count[lines[i].title] || 0) + 1));
+    ch.lines.forEach((i) => {
+      const l = lines[i];
+      l.byMoves = count[l.title] > 1;
+      l.span = 3;
+      l.label = l.byMoves ? movesText(l.moves, l.split, Math.min(l.split + 3, l.moves.length)) : l.title;
+    });
+    for (let round = 0; round < 6; round++) {
+      const seen = {};
+      ch.lines.forEach((i) => (seen[lines[i].label] = (seen[lines[i].label] || 0) + 1));
+      const dup = ch.lines.filter((i) => lines[i].byMoves && seen[lines[i].label] > 1);
+      if (!dup.length) break;
+      dup.forEach((i) => {
+        const l = lines[i];
+        l.span += 2;
+        l.label = movesText(l.moves, l.split, Math.min(l.split + l.span, l.moves.length));
+      });
+    }
+  }
 }
 
-function fenAt(ply) {
-  const g = new Chess();
-  line().moves.slice(0, ply).forEach((m) => g.move(m.san));
-  return g;
+const line = () => lines[state.lineIdx];
+const chapterOf = (i) => chapters.findIndex((c) => c.lines.includes(i));
+
+// ---------- contents ----------
+function renderContents() {
+  const q = $("filter").value.trim().toLowerCase();
+  const n = learnedCount(course.id);
+  $("tally").textContent = `${lines.length} lines in ${chapters.length} chapters. ${n ? `${n} sealed.` : "None sealed yet."}`;
+  $("chapters").innerHTML = chapters
+    .map((ch, ci) => {
+      const items = ch.lines.filter((i) => {
+        if (!q) return true;
+        const l = lines[i];
+        return `${l.chapter} ${l.name} ${movesText(l.moves, 0)}`.toLowerCase().includes(q);
+      });
+      if (!items.length) return "";
+      const sealed = ch.lines.filter((i) => isLearned(course.id, lines[i])).length;
+      return `
+      <section class="chapter">
+        <h3><span class="numeral">${ROMAN[ci] || ci + 1}.</span> ${esc(ch.name)} <span class="ch-count">${sealed}/${ch.lines.length}</span></h3>
+        <ol>${items
+          .map((i) => {
+            const l = lines[i];
+            const done = isLearned(course.id, l);
+            return `<li><button class="entry ${i === state.lineIdx ? "current" : ""} ${done ? "sealed" : ""}" data-i="${i}">
+              <span class="entry-title ${l.byMoves ? "by-moves" : ""}">${esc(l.byMoves ? l.label : l.title)}</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="entry-moves">${l.byMoves ? `${Math.ceil(l.moves.length / 2)} moves` : esc(movesText(l.moves, l.split, Math.min(l.split + 3, l.moves.length)))}</span>
+              <span class="mark" aria-label="${done ? "sealed" : "not sealed yet"}">${done ? "" : ""}</span>
+            </button></li>`;
+          })
+          .join("")}</ol>
+      </section>`;
+    })
+    .join("") || `<p class="empty">No line matches “${esc(q)}”. Try an opening name or a move such as Nxd5.</p>`;
 }
 
-function renderLines() {
-  $("line-count").textContent = `(${lines.filter((_, i) => isLearned(course.id, i)).length}/${lines.length} learned)`;
-  $("lines").innerHTML = lines
-    .map(
-      (l, i) => `
-      <li>
-        <button class="line-btn ${i === state.lineIdx ? "current" : ""}" data-i="${i}">
-          <span class="check ${isLearned(course.id, i) ? "done" : ""}" aria-hidden="true">${isLearned(course.id, i) ? "✓" : i + 1}</span>
-          <span class="line-name">${esc(l.name)}</span>
-          <span class="muted">${Math.ceil(l.moves.length / 2)} moves</span>
-        </button>
-      </li>`
-    )
-    .join("");
+function renderHeader() {
+  const l = line();
+  const ci = chapterOf(state.lineIdx);
+  $("chapter-label").textContent = `Chapter ${ROMAN[ci] || ci + 1}: ${chapters[ci].name}`;
+  $("line-name").textContent = l.title;
+  const upto = Math.min(l.moves.length, Math.max(l.split + 2, 8));
+  $("line-moves").textContent = movesText(l.moves, 0, upto) + (upto < l.moves.length ? " …" : "");
+  $("seal-big") && ($("seal-big").hidden = !isLearned(course.id, l));
 }
 
 function renderMoves() {
   const shown = state.mode === "learn" ? line().moves.length : state.ply;
   const items = [];
-  line().moves.forEach((m, i) => {
-    if (i >= shown) return;
-    const current = i === state.ply - 1;
+  for (let i = 0; i < shown; i++) {
+    const m = line().moves[i];
     items.push(
-      `<li><button class="mv ${current ? "current" : ""} ${i % 2 ? "b" : "w"} ${i >= state.ply ? "future" : ""}" data-ply="${i + 1}" ${state.mode === "train" ? "disabled" : ""}>${moveLabel(i, m.san)}</button></li>`
+      `<li><button class="mv ${i === state.ply - 1 ? "current" : ""} ${i >= state.ply ? "future" : ""}" data-ply="${i + 1}" ${state.mode === "train" ? "disabled" : ""}>${moveLabel(i, m.san)}</button></li>`
     );
-  });
+  }
   if (state.mode === "train" && state.ply < line().moves.length) {
-    items.push(`<li><span class="mv placeholder">${state.ply % 2 === 0 ? Math.floor(state.ply / 2) + 1 + ". ?" : Math.floor(state.ply / 2) + 1 + "… ?"}</span></li>`);
+    const n = Math.floor(state.ply / 2) + 1;
+    items.push(`<li><span class="mv placeholder">${state.ply % 2 === 0 ? `${n}.?` : `${n}…?`}</span></li>`);
   }
   $("moves").innerHTML = items.join("");
-  const cur = $("moves").querySelector(".current");
-  if (cur) cur.scrollIntoView({ block: "nearest" });
 }
 
 function setNote(ply) {
   const m = line().moves[ply - 1];
   if (!m) {
-    $("note").innerHTML = state.mode === "learn"
-      ? `<p class="muted">Press ▶ or the → key to play the first move.</p>`
-      : "";
+    $("note").innerHTML = state.mode === "learn" ? `<p class="hint-text">Press ▶ or the → key to play the first move.</p>` : "";
     return;
   }
-  $("note").innerHTML = m.note
-    ? `<p><strong>${esc(moveLabel(ply - 1, m.san))}</strong> ${esc(m.note)}</p>`
-    : `<p><strong>${esc(moveLabel(ply - 1, m.san))}</strong></p>`;
+  $("note").innerHTML = `<p><b>${esc(moveLabel(ply - 1, m.san))}</b> ${esc(m.note || "")}</p>`;
 }
 
 function clearAnnotations() {
   board.removeArrows();
   board.removeMarkers();
 }
-
 function markLastMove(g) {
-  const hist = g.history({ verbose: true });
-  const last = hist[hist.length - 1];
+  const h = g.history({ verbose: true });
+  const last = h[h.length - 1];
   if (last) {
     board.addMarker(MARKER_TYPE.square, last.from);
     board.addMarker(MARKER_TYPE.square, last.to);
   }
 }
+function gameAt(ply) {
+  const g = new Chess();
+  line().moves.slice(0, ply).forEach((m) => g.move(m.san));
+  return g;
+}
 
-// ---------- learn mode ----------
+// ---------- read ----------
 async function showLearn(ply, animate = true) {
-  state.ply = Math.max(0, Math.min(ply, line().moves.length));
-  const g = fenAt(state.ply);
+  const p = Math.max(0, Math.min(ply, line().moves.length));
+  state.ply = p;
+  const g = gameAt(p);
   state.game = g;
   clearAnnotations();
   await board.setPosition(g.fen(), animate);
+  if (state.ply !== p || state.mode !== "learn") return; // a newer step took over while animating
   markLastMove(g);
-  const next = line().moves[state.ply];
+  const next = line().moves[p];
   if (next) {
-    const probe = new Chess(g.fen());
-    const mv = probe.move(next.san);
-    const mine = mv.color === userColor;
-    board.addArrow(mine ? ARROW_TYPE.success : ARROW_TYPE.secondary, mv.from, mv.to);
+    const mv = new Chess(g.fen()).move(next.san);
+    board.addArrow(mv.color === userColor ? ARROW_TYPE.success : ARROW_TYPE.secondary, mv.from, mv.to);
   }
   setNote(state.ply);
-  const total = line().moves.length;
-  $("status").textContent =
-    state.ply === total
-      ? "End of the line. Switch to Train to test yourself."
-      : next && new Chess(g.fen()).turn() === userColor
-        ? "Your move: the green arrow shows it."
-        : "Opponent's move: the grey arrow shows the reply to expect.";
+  setStatus(
+    state.ply === line().moves.length
+      ? "End of the line. Switch to Recite to play it from memory."
+      : next && g.turn() === userColor
+        ? "Your move. The gold arrow shows it."
+        : "Your opponent's move. The grey arrow shows what to expect."
+  );
   renderMoves();
 }
 
-// ---------- train mode ----------
+// ---------- recite ----------
 function startTrain() {
   state.game = new Chess();
   state.ply = 0;
@@ -147,7 +206,6 @@ function startTrain() {
   clearAnnotations();
   board.setPosition(state.game.fen(), false);
   setNote(0);
-  renderMoves();
   continueTrain();
 }
 
@@ -155,12 +213,13 @@ async function playOpponent() {
   const m = line().moves[state.ply];
   state.busy = true;
   board.disableMoveInput();
-  await wait(450);
+  await wait(420);
   state.game.move(m.san);
   state.ply++;
   clearAnnotations();
   await board.setPosition(state.game.fen(), true);
   markLastMove(state.game);
+  setNote(state.ply);
   state.busy = false;
   continueTrain();
 }
@@ -169,50 +228,46 @@ function continueTrain() {
   renderMoves();
   if (state.ply >= line().moves.length) return finishTrain();
   if (state.game.turn() !== userColor) {
-    $("status").textContent = "Opponent is thinking…";
+    setStatus("Your opponent is moving…");
     return playOpponent();
   }
   state.missesThisMove = 0;
-  $("status").textContent = state.ply < 2 ? "Your move. Play the first move of the line." : "Your move. What does the line play here?";
+  setStatus(state.ply < 2 ? "Your move. Play the first move of this line." : "Your move. What does the book play here?");
   board.enableMoveInput(onMoveInput, userColor === "w" ? COLOR.white : COLOR.black);
 }
 
 function onMoveInput(event) {
   if (state.busy) return false;
-  if (event.type === INPUT_EVENT_TYPE.moveInputStarted) return true;
   if (event.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
   const expected = line().moves[state.ply];
-  const probe = new Chess(state.game.fen());
   let mv;
   try {
-    mv = probe.move({ from: event.squareFrom, to: event.squareTo, promotion: "q" });
+    mv = new Chess(state.game.fen()).move({ from: event.squareFrom, to: event.squareTo, promotion: "q" });
   } catch {
-    return false; // illegal move: piece snaps back
+    return false;
   }
   if (mv.san === expected.san) {
     state.game.move(mv.san);
     state.ply++;
     clearAnnotations();
     board.disableMoveInput();
-    $("status").textContent = "Correct!";
-    $("status").className = "status good";
+    setStatus("Correct.", "good");
     setTimeout(async () => {
       await board.setPosition(state.game.fen(), false);
       markLastMove(state.game);
       setNote(state.ply);
-      setTimeout(() => ($("status").className = "status"), 700);
       continueTrain();
     });
     return true;
   }
   state.mistakes++;
   state.missesThisMove++;
-  $("status").className = "status bad";
-  $("status").textContent =
-    state.missesThisMove >= 2
-      ? `${mv.san} isn't the move in this line. Follow the arrow.`
-      : `${mv.san} isn't the move in this line. Try again.`;
-  if (state.missesThisMove >= 2) showHint();
+  if (state.missesThisMove >= 2) {
+    showHint();
+    setStatus(`${mv.san} is not the book move. Play the move the arrow shows.`, "bad");
+  } else {
+    setStatus(`${mv.san} is not the book move. Try again.`, "bad");
+  }
   return false;
 }
 
@@ -226,26 +281,31 @@ function showHint() {
 
 function finishTrain() {
   board.disableMoveInput();
-  const p = recordRun(course.id, state.lineIdx, state.mistakes);
-  $("status").className = "status good";
-  $("status").textContent =
-    state.mistakes === 0
-      ? `Perfect! No mistakes. This line is learned${p.clean > 1 ? ` (${p.clean} clean runs in a row)` : ""}.`
-      : `Line complete with ${state.mistakes} mistake${state.mistakes > 1 ? "s" : ""}. Play it once more without mistakes to mark it learned.`;
+  const p = recordRun(course.id, line(), state.mistakes);
+  if (state.mistakes === 0) {
+    setStatus(p.clean > 1 ? `Recited without a mistake, ${p.clean} times in a row.` : "Recited without a mistake. This line is now sealed.", "good");
+  } else {
+    setStatus(`Finished with ${state.mistakes} mistake${state.mistakes > 1 ? "s" : ""}. Recite it once more without a mistake to seal it.`, "bad");
+  }
   $("after-train").hidden = false;
-  renderLines();
+  renderHeader();
+  renderContents();
 }
 
-function nextLineIndex() {
-  // Prefer the next line that isn't learned yet.
+function nextUnsealed() {
   for (let k = 1; k <= lines.length; k++) {
     const i = (state.lineIdx + k) % lines.length;
-    if (!isLearned(course.id, i)) return i;
+    if (!isLearned(course.id, lines[i])) return i;
   }
   return (state.lineIdx + 1) % lines.length;
 }
 
-// ---------- mode & line switching ----------
+// ---------- switching ----------
+function setStatus(text, tone = "") {
+  $("status").textContent = text;
+  $("status").className = `status ${tone}`;
+}
+
 function updateUrl() {
   const u = new URL(location.href);
   u.searchParams.set("mode", state.mode);
@@ -256,25 +316,26 @@ function updateUrl() {
 function setMode(mode) {
   state.mode = mode;
   document.querySelectorAll("#mode-switch button").forEach((b) => {
-    b.classList.toggle("active", b.dataset.mode === mode);
-    b.setAttribute("aria-selected", b.dataset.mode === mode);
+    const on = b.dataset.mode === mode;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on);
   });
-  $("learn-controls").hidden = mode !== "learn";
+  $("read-controls").hidden = mode !== "learn";
   $("train-controls").hidden = mode !== "train";
   $("after-train").hidden = true;
-  $("status").className = "status";
   board.disableMoveInput();
-  if (state.orientation !== course.color && mode === "train") flip();
+  if (mode === "train" && state.orientation !== course.color) flip();
   updateUrl();
+  renderHeader();
   if (mode === "learn") showLearn(0, false);
   else startTrain();
 }
 
-function setLine(i) {
+function setLine(i, scroll = true) {
   state.lineIdx = i;
-  $("line-name").textContent = line().name;
-  renderLines();
+  renderContents();
   setMode(state.mode);
+  if (scroll && window.innerWidth < 900) document.querySelector(".spread").scrollIntoView({ behavior: "smooth" });
 }
 
 function flip() {
@@ -291,28 +352,29 @@ $("next").onclick = () => showLearn(state.ply + 1);
 $("last").onclick = () => showLearn(line().moves.length);
 $("flip").onclick = flip;
 $("hint").onclick = () => {
-  if (state.ply < line().moves.length) {
-    if (state.missesThisMove < 2) state.mistakes++;
-    state.missesThisMove = 2;
-    showHint();
-    $("status").textContent = "Hint shown. Play the arrow move.";
-  }
+  if (state.mode !== "train" || state.ply >= line().moves.length) return;
+  if (state.missesThisMove < 2) state.mistakes++;
+  state.missesThisMove = 2;
+  showHint();
+  setStatus("Play the move the arrow shows.");
 };
 $("restart").onclick = startTrain;
 $("again").onclick = startTrain;
-$("next-line").onclick = () => setLine(nextLineIndex());
+$("next-line").onclick = () => setLine(nextUnsealed());
+$("filter").addEventListener("input", renderContents);
 $("reset-progress").onclick = () => {
-  if (confirm(`Reset your progress for ${course.name}?`)) {
+  if (confirm(`Clear all your seals in ${course.name}?`)) {
     resetCourse(course.id);
-    renderLines();
+    renderContents();
+    renderHeader();
   }
 };
 $("mode-switch").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (b && b.dataset.mode !== state.mode) setMode(b.dataset.mode);
 });
-$("lines").addEventListener("click", (e) => {
-  const b = e.target.closest(".line-btn");
+$("chapters").addEventListener("click", (e) => {
+  const b = e.target.closest(".entry");
   if (b) setLine(+b.dataset.i);
 });
 $("moves").addEventListener("click", (e) => {
@@ -327,4 +389,14 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "End") showLearn(line().moves.length);
 });
 
-setLine(state.lineIdx);
+// ---------- start ----------
+loadLines(course)
+  .then((data) => {
+    prepare(data);
+    const want = parseInt(params.get("line") || "0", 10) - 1;
+    const start = want >= 0 && want < lines.length ? want : state.mode === "train" ? Math.max(0, lines.findIndex((l) => !isLearned(course.id, l))) : 0;
+    setLine(start, false);
+  })
+  .catch((err) => {
+    setStatus(`${err.message}. Check your connection and reload the page.`, "bad");
+  });

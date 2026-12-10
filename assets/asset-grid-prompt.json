@@ -1,0 +1,58 @@
+{
+  "task": "Generate ONE square image: a 5 x 5 grid sprite sheet of 25 separate game-UI assets for a chess-learning website called Book Moves, themed as an antique chess library.",
+  "output": {
+    "aspect_ratio": "1:1",
+    "resolution": "2048x2048 (or the largest square size available)",
+    "layout": "exactly 5 columns and 5 rows of equal square cells, each cell 1/5 of the width and height, no gaps, no borders, no grid lines, no labels, no text, no numbers",
+    "cell_rules": [
+      "one object per cell, centred, filling about 80% of the cell",
+      "every object fully inside its own cell with a clear margin; nothing touches or crosses a cell edge",
+      "all cells share the same lighting, camera angle and art style",
+      "background of every cell except cells 24 and 25 is plain flat pure white (#FFFFFF) with no shadow, gradient, floor or vignette, so it can be removed"
+    ]
+  },
+  "style": {
+    "look": "painterly, richly detailed game-asset illustration, like hand-painted props in a premium fantasy board game; crisp edges, readable at small sizes",
+    "era": "18th to 19th century gentleman's library and antique chess book",
+    "materials": "aged leather, gold leaf and gold tooling, brass, walnut and maple wood, red sealing wax, vellum parchment, iron-gall ink",
+    "palette": {
+      "deep library green": "#16261F",
+      "vellum": "#E8DABB",
+      "gold leaf": "#C9A14A",
+      "bright gold": "#ECD28A",
+      "oxblood wax": "#6D1F24",
+      "dark ink": "#2A2017",
+      "walnut": "#3B2716"
+    },
+    "lighting": "soft warm candle-like key light from the upper left, gentle highlights on gold and brass",
+    "camera": "straight-on front view, slight three-quarter angle only for 3D objects",
+    "avoid": "text, letters, words, watermarks, signatures, logos of real brands, real landmarks, people, faces, hands, modern objects, neon colours, photorealism, cartoon outlines, drop shadows on the background"
+  },
+  "cells": [
+    { "cell": 1,  "row": 1, "col": 1, "file": "logo.png", "subject": "emblem: a small closed leather book standing upright with a gold-tooled chess knight head stamped on its cover, inside a thin gold laurel ring" },
+    { "cell": 2,  "row": 1, "col": 2, "file": "crest-italian.png", "subject": "heraldic shield crest, dark green field, a gold chess bishop in front of a classical Italian stone arch, small olive branches at the base" },
+    { "cell": 3,  "row": 1, "col": 3, "file": "crest-london.png", "subject": "heraldic shield crest, oxblood field, a gold chess bishop beside a Victorian street lamp, light fog swirls" },
+    { "cell": 4,  "row": 1, "col": 4, "file": "crest-caro-kann.png", "subject": "heraldic shield crest, deep blue field, a gold chess pawn standing in front of a solid brick wall, symbol of a rock-solid defence" },
+    { "cell": 5,  "row": 1, "col": 5, "file": "crest-qgd.png", "subject": "heraldic shield crest, purple field, a gold chess queen crown above a small stone castle gate with the gate closed" },
+    { "cell": 6,  "row": 2, "col": 1, "file": "seal-learned.png", "subject": "round red wax seal seen from straight above, oxblood colour, uneven melted edge, a chess knight head pressed in the centre, small gold flecks" },
+    { "cell": 7,  "row": 2, "col": 2, "file": "seal-red.png", "subject": "round red wax seal seen from straight above, oxblood colour, a small crown pressed in the centre, a short piece of gold ribbon underneath" },
+    { "cell": 8,  "row": 2, "col": 3, "file": "ribbon.png", "subject": "a single long vertical silk bookmark ribbon in oxblood red with a forked swallowtail end at the bottom, hanging straight down, filling the cell height" },
+    { "cell": 9,  "row": 2, "col": 4, "file": "quill.png", "subject": "a white feather quill pen with a dark ink-stained nib, lying diagonally" },
+    { "cell": 10, "row": 2, "col": 5, "file": "inkwell.png", "subject": "a brass and dark glass inkwell with its hinged lid open" },
+    { "cell": 11, "row": 3, "col": 1, "file": "lamp.png", "subject": "a brass library desk lamp with a green glass shade, switched on with a warm glow, standing upright" },
+    { "cell": 12, "row": 3, "col": 2, "file": "hourglass.png", "subject": "an hourglass with a walnut frame and brass caps, golden sand half run through" },
+    { "cell": 13, "row": 3, "col": 3, "file": "magnifier.png", "subject": "a brass magnifying glass with a walnut handle, lying diagonally" },
+    { "cell": 14, "row": 3, "col": 4, "file": "candle.png", "subject": "a cream wax candle in a small brass chamberstick holder, lit, with a few wax drips" },
+    { "cell": 15, "row": 3, "col": 5, "file": "key.png", "subject": "an ornate antique brass key whose bow (handle) is shaped like a chess knight head" },
+    { "cell": 16, "row": 4, "col": 1, "file": "laurel.png", "subject": "a gold laurel wreath, open at the top, seen from the front, empty centre" },
+    { "cell": 17, "row": 4, "col": 2, "file": "divider.png", "subject": "a wide horizontal ornamental flourish in gold leaf, symmetrical scrollwork with a small chess pawn in the middle, very thin and wide, spanning most of the cell width" },
+    { "cell": 18, "row": 4, "col": 3, "file": "corner.png", "subject": "a gold filigree corner ornament for a book page, an L-shaped scroll that fits the top-left corner" },
+    { "cell": 19, "row": 4, "col": 4, "file": "fleuron.png", "subject": "a small printer's fleuron ornament (a stylised leaf flower) in dark ink" },
+    { "cell": 20, "row": 4, "col": 5, "file": "knight-bookend.png", "subject": "a heavy carved walnut bookend shaped like a chess knight head, facing left, standing upright" },
+    { "cell": 21, "row": 5, "col": 1, "file": "open-book.png", "subject": "an open antique book seen from slightly above, the left page shows a printed chess diagram with pieces, the right page shows unreadable faint lines of text" },
+    { "cell": 22, "row": 5, "col": 2, "file": "book-stack.png", "subject": "a small stack of three old leather books lying flat, green, oxblood and tan, with gold-tooled spines and no readable writing" },
+    { "cell": 23, "row": 5, "col": 3, "file": "medal.png", "subject": "a gold medal hanging from a short oxblood ribbon, a chess king embossed on the medal face" },
+    { "cell": 24, "row": 5, "col": 4, "file": "texture-leather.png", "subject": "SEAMLESS TILEABLE TEXTURE filling the whole cell edge to edge: fine-grained dark green book leather, subtle creases, no objects, no border, even lighting" },
+    { "cell": 25, "row": 5, "col": 5, "file": "texture-vellum.png", "subject": "SEAMLESS TILEABLE TEXTURE filling the whole cell edge to edge: pale aged vellum parchment, faint fibres and very light foxing spots, no objects, no border, even lighting" }
+  ]
+}

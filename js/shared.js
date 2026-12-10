@@ -17,57 +17,45 @@ export function makeBoard(el, { fen = FEN.start, orientation = "white", interact
     position: fen,
     orientation: orientation === "black" ? COLOR.black : COLOR.white,
     assetsUrl: ASSETS,
-    style: {
-      cssClass: "bookmoves",
-      showCoordinates: interactive,
-      animationDuration: animation,
-    },
+    style: { cssClass: "library", showCoordinates: interactive, animationDuration: animation },
     extensions,
   });
 }
 
 // ---- Progress (localStorage) ----
-const KEY = "bookmoves:progress:v1";
+// Lines are stored by their move sequence, so progress survives books being reordered.
+const KEY = "bookmoves:progress:v2";
 
 function readAll() {
-  try {
-    return JSON.parse(localStorage.getItem(KEY)) || {};
-  } catch {
-    return {};
-  }
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
 }
 function writeAll(data) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(data));
-  } catch {
-    /* storage unavailable: progress just won't be saved */
-  }
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* storage unavailable */ }
 }
 
-export function lineProgress(courseId, lineIdx) {
-  return readAll()[courseId]?.[lineIdx] || { clean: 0, tries: 0 };
+export const lineKey = (line) => line.moves.map((m) => m.san).join(" ");
+
+export function lineProgress(courseId, line) {
+  return readAll()[courseId]?.[lineKey(line)] || { clean: 0, tries: 0 };
 }
 
-export function recordRun(courseId, lineIdx, mistakes) {
+export function recordRun(courseId, line, mistakes) {
   const all = readAll();
   all[courseId] ??= {};
-  const p = all[courseId][lineIdx] || { clean: 0, tries: 0 };
+  const k = lineKey(line);
+  const p = all[courseId][k] || { clean: 0, tries: 0 };
   p.tries += 1;
   p.clean = mistakes === 0 ? p.clean + 1 : 0;
   p.last = Date.now();
-  all[courseId][lineIdx] = p;
+  all[courseId][k] = p;
   writeAll(all);
   return p;
 }
 
-// A line counts as "learned" after one run without mistakes.
-export function isLearned(courseId, lineIdx) {
-  return lineProgress(courseId, lineIdx).clean >= 1;
-}
+export const isLearned = (courseId, line) => lineProgress(courseId, line).clean >= 1;
 
-export function courseProgress(course) {
-  const learned = course.lines.filter((_, i) => isLearned(course.id, i)).length;
-  return { learned, total: course.lines.length, pct: Math.round((learned / course.lines.length) * 100) };
+export function learnedCount(courseId) {
+  return Object.values(readAll()[courseId] || {}).filter((p) => p.clean >= 1).length;
 }
 
 export function resetCourse(courseId) {
@@ -80,8 +68,18 @@ export function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-// Nicer move text: "O-O" stays, pieces stay as letters.
 export function moveLabel(index, san) {
   const n = Math.floor(index / 2) + 1;
-  return index % 2 === 0 ? `${n}. ${san}` : `${n}… ${san}`;
+  return index % 2 === 0 ? `${n}.${san}` : `${n}…${san}`;
+}
+
+// "7.Re1 Be6 8.Nbd2" style text for a slice of a line.
+export function movesText(moves, from, to = moves.length) {
+  let s = "";
+  for (let i = from; i < to; i++) {
+    const n = Math.floor(i / 2) + 1;
+    if (i % 2 === 0) s += `${n}.${moves[i].san} `;
+    else s += (i === from ? `${n}…` : "") + `${moves[i].san} `;
+  }
+  return s.trim();
 }

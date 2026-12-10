@@ -1,0 +1,1408 @@
+{
+ "italian": [
+  {
+   "name": "Giuoco Pianissimo: the slow build-up",
+   "moves": [
+    {
+     "san": "e4",
+     "note": "Take the centre and open lines for your queen and bishop."
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": "Develop with an attack on the e5 pawn."
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": "The Italian bishop: it aims at f7, next to Black's king."
+    },
+    {
+     "san": "Bc5",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": "Prepares d4 one day and gives the bishop on c4 a retreat to b3 or c2."
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "d3",
+     "note": "Protect e4 calmly. This is the modern \"Pianissimo\" (very quiet) set-up."
+    },
+    {
+     "san": "d6",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": "King to safety before anything else."
+    },
+    {
+     "san": "a6",
+     "note": ""
+    },
+    {
+     "san": "a4",
+     "note": "Stop ...b5, which would chase your bishop."
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "Re1",
+     "note": "The rook supports e4 and gets ready for d4 later."
+    },
+    {
+     "san": "Ba7",
+     "note": ""
+    },
+    {
+     "san": "h3",
+     "note": "Take g4 away from Black's bishop and knight."
+    },
+    {
+     "san": "h6",
+     "note": ""
+    },
+    {
+     "san": "Nbd2",
+     "note": "The knight heads for f1 and then g3, near Black's king. A typical plan is Nf1-g3 followed by d4."
+    }
+   ]
+  },
+  {
+   "name": "Giuoco Pianissimo: Black breaks with ...d5",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Bc5",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "d3",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": "Black tries to free the position right away."
+    },
+    {
+     "san": "exd5",
+     "note": "Take, and open the e-file."
+    },
+    {
+     "san": "Nxd5",
+     "note": ""
+    },
+    {
+     "san": "Re1",
+     "note": "Put the rook opposite the e5 pawn. Black has to spend time defending it, and your next moves are a4, Nbd2 and h3."
+    }
+   ]
+  },
+  {
+   "name": "Two Knights: 4.Ng5 main line",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": "The Two Knights Defence. Black counterattacks your e4 pawn."
+    },
+    {
+     "san": "Ng5",
+     "note": "Two pieces now hit f7. Black must react."
+    },
+    {
+     "san": "d5",
+     "note": "The only good way to block the bishop."
+    },
+    {
+     "san": "exd5",
+     "note": ""
+    },
+    {
+     "san": "Na5",
+     "note": "The best move: Black chases your bishop instead of recapturing."
+    },
+    {
+     "san": "Bb5+",
+     "note": "Check, and keep the extra pawn."
+    },
+    {
+     "san": "c6",
+     "note": ""
+    },
+    {
+     "san": "dxc6",
+     "note": ""
+    },
+    {
+     "san": "bxc6",
+     "note": ""
+    },
+    {
+     "san": "Be2",
+     "note": "Back to safety. You are a pawn up; Black has fast development for it."
+    },
+    {
+     "san": "h6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "Ne5",
+     "note": "The knight lands on a strong central square."
+    },
+    {
+     "san": "Bd6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": "Support the knight. Remember that Black can take en passant with ...exd3; then recapture with the knight."
+    }
+   ]
+  },
+  {
+   "name": "Two Knights: punishing 5...Nxd5",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Ng5",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "exd5",
+     "note": ""
+    },
+    {
+     "san": "Nxd5",
+     "note": "A natural move, but a mistake: the knight on d5 is loose."
+    },
+    {
+     "san": "d4",
+     "note": "Open the centre while Black's king is still stuck there. This is safer and stronger than the famous 6.Nxf7."
+    },
+    {
+     "san": "exd4",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": "Castle first and bring the rook to e1 next."
+    },
+    {
+     "san": "Be7",
+     "note": ""
+    },
+    {
+     "san": "Nxf7",
+     "note": "Now the sacrifice works."
+    },
+    {
+     "san": "Kxf7",
+     "note": ""
+    },
+    {
+     "san": "Qf3+",
+     "note": "Attack the king and the knight on d5 together."
+    },
+    {
+     "san": "Ke6",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": "Bring another attacker. If ...dxc3, then Re1+ and the attack is crushing."
+    }
+   ]
+  },
+  {
+   "name": "Two Knights: the Traxler (4...Bc5)",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Ng5",
+     "note": ""
+    },
+    {
+     "san": "Bc5",
+     "note": "The wild Traxler: Black ignores f7 and attacks f2."
+    },
+    {
+     "san": "Bxf7+",
+     "note": "The safe answer. Take the pawn with check and keep things under control."
+    },
+    {
+     "san": "Ke7",
+     "note": ""
+    },
+    {
+     "san": "Bd5",
+     "note": "The bishop stays active in the centre and blocks Black's play."
+    },
+    {
+     "san": "Rf8",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": "Castle so that ...Nxe4 or ...Bxf2+ tricks no longer work."
+    },
+    {
+     "san": "d6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": "The knight's job on g5 is done, so bring it back to the centre. You are a pawn up and Black's king can no longer castle."
+    }
+   ]
+  },
+  {
+   "name": "Hungarian Defence (3...Be7)",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Be7",
+     "note": "A very solid, passive move."
+    },
+    {
+     "san": "d4",
+     "note": "Black is not fighting for the centre, so take it."
+    },
+    {
+     "san": "exd4",
+     "note": ""
+    },
+    {
+     "san": "Nxd4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": "Defend e4 and develop."
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "d6",
+     "note": ""
+    },
+    {
+     "san": "h3",
+     "note": "A useful waiting move. You have more space and an easy game."
+    }
+   ]
+  },
+  {
+   "name": "Blackburne Shilling trap (3...Nd4)",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Nd4",
+     "note": "A trap! If you grab e5 with 4.Nxe5, Black plays ...Qg5 and attacks both your knight and g2."
+    },
+    {
+     "san": "Nxd4",
+     "note": "Simple and good: swap the knight off."
+    },
+    {
+     "san": "exd4",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": "Castle first. If Black now plays ...Bc5, there is a trick: Bxf7+ Kxf7 and Qh5+ wins the loose bishop on c5."
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Re1",
+     "note": "Pressure on the e-file and protection for e4."
+    },
+    {
+     "san": "d6",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": "Break up Black's pawn on d4. You have the better centre and Black has wasted time."
+    }
+   ]
+  }
+ ],
+ "london": [
+  {
+   "name": "Main set-up against ...d5, ...Nf6 and ...e6",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": "Get the dark-squared bishop out before playing e3."
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "e3",
+     "note": "Support d4 and open the way for the other bishop."
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Bd6",
+     "note": "Black offers to swap bishops."
+    },
+    {
+     "san": "Bg3",
+     "note": "Keep your good bishop. If Black takes on g3, recapture with the h-pawn and use the open h-file."
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "Nbd2",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": "The London pyramid: pawns on c3, d4 and e3 are very hard to break."
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bd3",
+     "note": "Aim at h7. Next come O-O, Qe2 and often Ne5."
+    }
+   ]
+  },
+  {
+   "name": "Against ...c5 and ...Qb6",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": "Black hits d4 straight away."
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": "Keep the pyramid strong."
+    },
+    {
+     "san": "Qb6",
+     "note": "Black attacks b2, the pawn your bishop left behind."
+    },
+    {
+     "san": "Qb3",
+     "note": "Meet queen with queen. If Black swaps, you take back towards the centre with axb3."
+    },
+    {
+     "san": "c4",
+     "note": "Black chases your queen."
+    },
+    {
+     "san": "Qc2",
+     "note": "The queen is safe on c2 and supports e4 later."
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Nd2",
+     "note": "Get ready for e4 to attack the pawn chain."
+    }
+   ]
+  },
+  {
+   "name": "Against the King's Indian set-up",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "g6",
+     "note": "Black plans a fianchetto with the bishop on g7."
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "Bg7",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "Be2",
+     "note": "Against ...g6, the bishop is better on e2 than d3, where it would just hit the solid g6 pawn."
+    },
+    {
+     "san": "d6",
+     "note": ""
+    },
+    {
+     "san": "h3",
+     "note": "Give your Bf4 a retreat on h2 if Black plays ...Nh5 or ...e5."
+    },
+    {
+     "san": "Nbd7",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": "A calm, comfortable position. Plan c4 or Nc3 and e4 later."
+    }
+   ]
+  },
+  {
+   "name": "Against the mirror (...Bf5)",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "Bf5",
+     "note": "Black copies you."
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Bd3",
+     "note": "Offer to swap Black's good bishop."
+    },
+    {
+     "san": "Bxd3",
+     "note": ""
+    },
+    {
+     "san": "Qxd3",
+     "note": "Your queen comes out with tempo and controls the light squares."
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Bd6",
+     "note": ""
+    },
+    {
+     "san": "Nbd2",
+     "note": "Develop and prepare e4 or c4 to open the position."
+    }
+   ]
+  },
+  {
+   "name": "Against 1...Nf6 and 2...c5",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": "Black attacks d4 straight away."
+    },
+    {
+     "san": "e3",
+     "note": "The London answer: keep the pyramid and develop. If Black plays ...Qb6, meet it with Nc3 and be ready for Nb5 tricks."
+    }
+   ]
+  }
+ ],
+ "caro-kann": [
+  {
+   "name": "Classical: 3.Nc3 dxe4 4.Nxe4 Bf5",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": "Prepare ...d5 so you can recapture with the c-pawn."
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": "Challenge the e4 pawn."
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "dxe4",
+     "note": ""
+    },
+    {
+     "san": "Nxe4",
+     "note": ""
+    },
+    {
+     "san": "Bf5",
+     "note": "The Classical: the bishop gets out before you play ...e6."
+    },
+    {
+     "san": "Ng3",
+     "note": ""
+    },
+    {
+     "san": "Bg6",
+     "note": ""
+    },
+    {
+     "san": "h4",
+     "note": "White wants to trap or weaken your bishop."
+    },
+    {
+     "san": "h6",
+     "note": "Give the bishop the h7 square."
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nd7",
+     "note": "Stop Ne5, which would attack the bishop on g6."
+    },
+    {
+     "san": "h5",
+     "note": ""
+    },
+    {
+     "san": "Bh7",
+     "note": ""
+    },
+    {
+     "san": "Bd3",
+     "note": ""
+    },
+    {
+     "san": "Bxd3",
+     "note": "Swap off White's most dangerous attacker."
+    },
+    {
+     "san": "Qxd3",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": "Solid and safe. Plan ...Ngf6, ...Be7 or ...Bd6, then castle."
+    }
+   ]
+  },
+  {
+   "name": "Advance: 3.e5 Bf5",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": "White grabs space."
+    },
+    {
+     "san": "Bf5",
+     "note": "Develop the bishop before locking it in with ...e6."
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Be2",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": "Hit the base of White's chain on d4. This is the key idea in every Advance line."
+    },
+    {
+     "san": "Be3",
+     "note": ""
+    },
+    {
+     "san": "cxd4",
+     "note": ""
+    },
+    {
+     "san": "Nxd4",
+     "note": ""
+    },
+    {
+     "san": "Ne7",
+     "note": "Develop and challenge the knight with ...Nbc6 next. Your bishop on f5 is well placed."
+    }
+   ]
+  },
+  {
+   "name": "Exchange: 3.exd5 cxd5 4.Bd3",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "exd5",
+     "note": ""
+    },
+    {
+     "san": "cxd5",
+     "note": ""
+    },
+    {
+     "san": "Bd3",
+     "note": "White wants to stop your bishop from coming to f5."
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "Bg4",
+     "note": "Develop the bishop on the other diagonal instead."
+    },
+    {
+     "san": "Qb3",
+     "note": "Attack b7."
+    },
+    {
+     "san": "Qd7",
+     "note": "Simple: defend and connect. Plan ...e6, ...Bd6 and play on the queenside with ...b5."
+    },
+    {
+     "san": "Nd2",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": "A comfortable position with an easy plan."
+    }
+   ]
+  },
+  {
+   "name": "Panov Attack: 4.c4",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "exd5",
+     "note": ""
+    },
+    {
+     "san": "cxd5",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": "The Panov: White plays for an isolated d-pawn."
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Be7",
+     "note": ""
+    },
+    {
+     "san": "cxd5",
+     "note": ""
+    },
+    {
+     "san": "Nxd5",
+     "note": "Put a knight on d5, the square in front of White's isolated pawn."
+    },
+    {
+     "san": "Bd3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": "Solid. Your plan is to blockade d5, swap pieces and later attack the isolated pawn."
+    }
+   ]
+  },
+  {
+   "name": "Two Knights: 2.Nc3 and 3.Nf3",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Bg4",
+     "note": "Pin the knight that defends e5 and d4."
+    },
+    {
+     "san": "h3",
+     "note": ""
+    },
+    {
+     "san": "Bxf3",
+     "note": "Give up the bishop to keep a perfect pawn structure."
+    },
+    {
+     "san": "Qxf3",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": "A solid position. Follow up with ...Nbd7, ...Be7 or ...Bb4, and castle."
+    }
+   ]
+  }
+ ],
+ "qgd": [
+  {
+   "name": "Main line: 4.Bg5 and the Tartakower",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": "The Queen's Gambit."
+    },
+    {
+     "san": "e6",
+     "note": "Decline the gambit and keep a pawn on d5."
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Bg5",
+     "note": "Pin your knight."
+    },
+    {
+     "san": "Be7",
+     "note": "Break the pin."
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "h6",
+     "note": "Ask the bishop a question."
+    },
+    {
+     "san": "Bh4",
+     "note": ""
+    },
+    {
+     "san": "b6",
+     "note": "The Tartakower: the light-squared bishop goes to b7, its best square in this structure."
+    }
+   ]
+  },
+  {
+   "name": "Exchange Variation: 4.cxd5",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "cxd5",
+     "note": ""
+    },
+    {
+     "san": "exd5",
+     "note": "Your light-squared bishop is now free."
+    },
+    {
+     "san": "Bg5",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": "Support d5 so you never have to worry about it."
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "Be7",
+     "note": ""
+    },
+    {
+     "san": "Bd3",
+     "note": ""
+    },
+    {
+     "san": "Nbd7",
+     "note": ""
+    },
+    {
+     "san": "Qc2",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": "Solid. Plan ...Re8, ...Nf8 and ...Ng6, then fight on the kingside."
+    }
+   ]
+  },
+  {
+   "name": "3.Nf3 and the 5.Bf4 line",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "Be7",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": "Strike at the centre right away. This is the most active answer to Bf4."
+    }
+   ]
+  },
+  {
+   "name": "Catalan: 3.g3",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "g3",
+     "note": "The Catalan: White's bishop will sit on g2."
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Bg2",
+     "note": ""
+    },
+    {
+     "san": "Be7",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "dxc4",
+     "note": "Take the pawn. Follow up with ...a6 and ...b5 to keep it, or ...c5 to free your game."
+    }
+   ]
+  },
+  {
+   "name": "Against the London System",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": "Hit d4 before White settles in."
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Nd2",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Ngf3",
+     "note": ""
+    },
+    {
+     "san": "Bd6",
+     "note": "Challenge White's best bishop. Swapping it makes your position very comfortable."
+    }
+   ]
+  }
+ ]
+}

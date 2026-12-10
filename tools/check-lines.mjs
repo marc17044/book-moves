@@ -1,17 +1,24 @@
-// Checks that every move in js/openings.js is legal, and that each line ends on the learner's move.
+// Checks every line in data/*.json: all moves legal, no duplicate lines,
+// and every line ends on the learner's own move.
+// Run from the site folder:  node tools/check-lines.mjs
+import { readFileSync } from "node:fs";
 import { Chess } from "../vendor/chess.js";
-import { COURSES, parsePgn } from "../js/openings.js";
+
+const COURSES = { italian: "w", london: "w", "caro-kann": "b", qgd: "b" };
 let errors = 0;
-for (const c of COURSES) {
-  c.lines.forEach((line, i) => {
+for (const [id, color] of Object.entries(COURSES)) {
+  const lines = JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)));
+  const seen = new Set();
+  lines.forEach((line, i) => {
     const g = new Chess();
-    const moves = parsePgn(line.pgn);
-    for (const [k, mv] of moves.entries()) {
-      try { g.move(mv.san); } catch { console.log(`ILLEGAL ${c.id} #${i+1} "${line.name}" ply ${k+1}: ${mv.san}`); errors++; return; }
+    for (const [k, m] of line.moves.entries()) {
+      try { g.move(m.san); } catch { console.log(`ILLEGAL ${id} line ${i + 1} ply ${k + 1}: ${m.san}`); errors++; return; }
     }
-    const lastIsWhite = moves.length % 2 === 1;
-    if ((c.color === "white") !== lastIsWhite) { console.log(`ENDS ON OPPONENT ${c.id} #${i+1}`); errors++; }
-    console.log(`ok ${c.id} #${i+1} ${moves.length} plies  ${g.fen()}`);
+    const key = line.moves.map((m) => m.san).join(" ");
+    if (seen.has(key)) { console.log(`DUPLICATE ${id} line ${i + 1}`); errors++; }
+    seen.add(key);
+    if (g.turn() === color) { console.log(`ENDS ON OPPONENT'S MOVE ${id} line ${i + 1}`); errors++; }
   });
+  console.log(`${id}: ${lines.length} lines checked`);
 }
 process.exit(errors ? 1 : 0);

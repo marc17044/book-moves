@@ -7,36 +7,34 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css">
   <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/markers/markers.css">
   <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/arrows/arrows.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="course-page">
-  <header class="site-header">
+<body class="reading">
+  <header class="masthead">
     <a class="brand" href="./">
-      <img src="favicon.svg" alt="" width="28" height="28">
+      <img class="asset brand-mark" src="assets/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('img'),{src:'favicon.svg',className:'brand-mark',alt:''}))">
       <span>Book Moves</span>
     </a>
-    <nav>
-      <a href="./#courses">All openings</a>
-    </nav>
+    <nav><a href="./#shelf">Back to the shelf</a></nav>
   </header>
 
-  <main class="course" id="course">
-    <div class="course-head">
+  <main id="course">
+    <header class="title-page">
+      <img id="crest" class="asset crest-lg" alt="" onerror="this.remove()">
       <div>
-        <div class="tags" id="course-tags"></div>
         <h1 id="course-name"></h1>
-        <p id="course-intro" class="lede small"></p>
+        <p id="course-sub" class="sub"></p>
       </div>
-    </div>
+    </header>
 
-    <div class="workspace">
-      <section class="board-col">
+    <div class="spread">
+      <section class="page left-page">
         <div id="board" class="board"></div>
-        <div class="controls" id="learn-controls">
+        <div class="controls" id="read-controls">
           <button id="first" aria-label="Go to start" title="Start (Home)">⏮</button>
           <button id="prev" aria-label="Previous move" title="Back (←)">◀</button>
           <button id="next" aria-label="Next move" title="Forward (→)">▶</button>
@@ -44,50 +42,48 @@
           <button id="flip" aria-label="Flip board" title="Flip board">⇅</button>
         </div>
         <div class="controls" id="train-controls" hidden>
-          <button id="hint" class="wide">Show hint</button>
-          <button id="restart" class="wide">Restart line</button>
+          <button id="hint" class="wide">Show the move</button>
+          <button id="restart" class="wide">Start the line again</button>
         </div>
       </section>
 
-      <section class="side-col">
-        <div class="seg mode-switch" id="mode-switch" role="tablist">
-          <button data-mode="learn" role="tab">Learn</button>
-          <button data-mode="train" role="tab">Train</button>
+      <section class="page right-page">
+        <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Mode">
+          <button data-mode="learn" role="tab">Read</button>
+          <button data-mode="train" role="tab">Recite</button>
         </div>
-
-        <div class="panel" id="status-panel">
-          <h2 id="line-name"></h2>
-          <p id="status" class="status" aria-live="polite"></p>
-          <div id="note" class="note" aria-live="polite"></div>
-          <div id="after-train" class="after-train" hidden>
-            <button class="btn primary" id="next-line">Next line</button>
-            <button class="btn ghost" id="again">Again</button>
-          </div>
+        <p id="chapter-label" class="chapter-label"></p>
+        <h2 id="line-name"></h2>
+        <p id="line-moves" class="line-moves"></p>
+        <p id="status" class="status" aria-live="polite"></p>
+        <div id="note" class="note" aria-live="polite"></div>
+        <div id="after-train" class="after-train" hidden>
+          <button class="btn primary" id="next-line">Next unsealed line</button>
+          <button class="btn" id="again">Recite again</button>
         </div>
-
-        <div class="panel">
-          <h3 class="panel-title">Moves</h3>
-          <ol id="moves" class="moves"></ol>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title-row">
-            <h3 class="panel-title">Lines <span id="line-count" class="muted"></span></h3>
-            <button id="reset-progress" class="link-btn">Reset progress</button>
-          </div>
-          <ul id="lines" class="lines"></ul>
-        </div>
+        <ol id="moves" class="moves" aria-label="Moves of this line"></ol>
+        <img class="asset seal-big" id="seal-big" src="assets/seal-learned.png" alt="Sealed: learned" hidden onerror="this.remove()">
       </section>
     </div>
+
+    <section class="contents" aria-labelledby="contents-title">
+      <div class="contents-head">
+        <h2 id="contents-title">Contents</h2>
+        <p id="tally" class="tally-line"></p>
+        <input id="filter" type="search" placeholder="Find a line, for example Fried Liver or Nxd5" aria-label="Find a line">
+        <button id="reset-progress" class="link-btn">Clear my seals</button>
+      </div>
+      <div id="chapters" class="chapters"></div>
+    </section>
   </main>
 
-  <main id="not-found" class="course" hidden>
-    <h1>Opening not found</h1>
-    <p><a href="./">Back to all openings</a></p>
+  <main id="not-found" hidden>
+    <h1>This book isn't on the shelf.</h1>
+    <p><a href="./">Back to the shelf</a></p>
   </main>
 
-  <footer class="site-footer">
-    <p>Tip: use the ← and → keys to step through moves in Learn mode.</p>
+  <footer class="colophon">
+    <p>In Read mode, use the ← and → keys to turn through the moves.</p>
   </footer>
 
   <script type="module" src="js/course.js"></script>
