@@ -1,14 +1,14 @@
 import { Chess } from "../vendor/chess.js";
-import { getCourse, loadLines, ROMAN } from "./openings.js?v=7";
+import { getCourse, loadLines, ROMAN } from "./openings.js?v=8";
 import {
   makeBoard, COLOR, INPUT_EVENT_TYPE, MARKER_TYPE, ARROW_TYPE,
   isLearned, recordRun, resetCourse, esc, moveLabel, movesText, learnedCount,
-} from "./shared.js?v=7";
+} from "./shared.js?v=8";
 import {
   addXp, practisedToday, noteCombo, stats, toast, floatText, pulse, XP, rankFor, totalSeals,
   TIERS, tierFor, saveLast,
-} from "./game.js?v=7";
-import { sfx, isMuted, setMuted } from "./sound.js?v=7";
+} from "./game.js?v=8";
+import { sfx, isMuted, setMuted } from "./sound.js?v=8";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -23,7 +23,7 @@ document.title = `${course.name} | Book Moves`;
 $("course-name").textContent = course.name;
 $("course-sub").textContent = `For ${course.color === "white" ? "White" : "Black"}, ${course.firstMove}. ${course.summary}`;
 $("course-intro").textContent = course.intro;
-$("crest").src = `assets/crest-${course.id}.png?v=7`;
+$("crest").src = `assets/crest-${course.id}.png?v=8`;
 
 const userColor = course.color === "white" ? "w" : "b";
 const board = makeBoard($("board"), { orientation: course.color });
@@ -44,7 +44,14 @@ const state = {
   tier: 0,
   autoplay: null,
   token: 0, // bumps on every line/mode change so stale timers do nothing
+  phase: "mine", // Recite: "mine" (your move), "opponent" (premove window), "done"
+  premove: null, // {from, to, san} queued while your opponent moves
 };
+
+// Input stays switched on for the whole of Recite; the phase decides what a move means.
+function ensureInput() {
+  if (!board.isMoveInputEnabled()) board.enableMoveInput(onInput, userColor === "w" ? COLOR.white : COLOR.black);
+}
 
 // ---------- data ----------
 function prepare(data) {
@@ -321,6 +328,8 @@ function startTrain() {
   state.mistakes = 0;
   state.missesThisMove = 0;
   state.busy = false;
+  state.premove = null;
+  state.phase = "mine";
   $("after-train").hidden = true;
   clearAnnotations();
   clearVerdict();
@@ -332,9 +341,9 @@ function startTrain() {
 async function playOpponent() {
   const token = state.token;
   const m = line().moves[state.ply];
-  state.busy = true;
-  board.disableMoveInput();
-  await wait(650);
+  state.phase = "opponent";
+  ensureInput(); // you can premove while your opponent thinks
+  await wait(state.premove ? 250 : 650);
   if (token !== state.token) return;
   state.game.move(m.san);
   state.ply++;
@@ -344,31 +353,70 @@ async function playOpponent() {
   if (token !== state.token) return;
   markLastMove(state.game);
   setNote(state.ply);
-  state.busy = false;
+  if (state.ply >= line().moves.length) return continueTrain();
+  state.phase = "mine";
+  state.missesThisMove = 0;
+  if (state.premove) return runPremove();
   continueTrain();
+}
+
+// A premove is checked against the position as if it were already your turn.
+function queuePremove(from, to) {
+  const parts = state.game.fen().split(" ");
+  parts[1] = userColor; // pretend it is your turn
+  parts[3] = "-";
+  let mv;
+  try {
+    mv = new Chess(parts.join(" ")).move({ from, to, promotion: "q" });
+  } catch {
+    return false;
+  }
+  state.premove = { from, to, san: mv.san };
+  board.removeMarkers(MARKER_TYPE.frame);
+  board.addMarker(MARKER_TYPE.frame, from);
+  board.addMarker(MARKER_TYPE.frame, to);
+  verdict(`Premove: ${mv.san}. It plays as soon as your opponent moves.`, "info");
+  sfx.move();
+  return false; // the piece waits on its square until the premove runs
+}
+
+function runPremove() {
+  const pm = state.premove;
+  state.premove = null;
+  board.removeMarkers(MARKER_TYPE.frame);
+  let mv;
+  try {
+    mv = new Chess(state.game.fen()).move({ from: pm.from, to: pm.to, promotion: "q" });
+  } catch {
+    verdict(`Premove ${pm.san} was cancelled: it isn't legal after your opponent's move.`, "info");
+    return continueTrain();
+  }
+  ensureInput();
+  if (!trainMove(mv, true)) continueTrain();
 }
 
 function continueTrain() {
   renderMoves();
   if (state.ply >= line().moves.length) return finishTrain();
   if (state.game.turn() !== userColor) {
+    state.missesThisMove = 0;
     setStatus("Your opponent is moving…");
     return playOpponent();
   }
-  state.missesThisMove = 0;
+  state.phase = "mine";
   setStatus(state.ply < 2 ? "Your move. Play the first move of this line." : "Your move. What does the book play here?");
-  board.enableMoveInput(onInput, userColor === "w" ? COLOR.white : COLOR.black);
+  ensureInput();
 }
 
 const PRAISE = ["Correct.", "Yes, exactly.", "That's the book move.", "Right.", "Spot on.", "Perfect."];
 
-function trainMove(mv) {
+function trainMove(mv, animate = false) {
   const expected = line().moves[state.ply];
   if (mv.san === expected.san) {
     state.game.move(mv.san);
     state.ply++;
     clearAnnotations();
-    board.disableMoveInput();
+    state.phase = "opponent"; // from now on, a move you make is a premove
     const firstTry = state.missesThisMove === 0;
     if (firstTry) {
       setCombo(state.combo + 1);
@@ -386,7 +434,7 @@ function trainMove(mv) {
     const token = state.token;
     setTimeout(async () => {
       if (token !== state.token) return;
-      await board.setPosition(state.game.fen(), false);
+      await board.setPosition(state.game.fen(), animate);
       markLastMove(state.game);
       setNote(state.ply);
       continueTrain();
@@ -417,6 +465,8 @@ function showHint() {
 }
 
 function finishTrain() {
+  state.phase = "done";
+  state.premove = null;
   board.disableMoveInput();
   const wasSealed = isLearned(course.id, line());
   const sealsBefore = totalSeals();
@@ -436,11 +486,11 @@ function finishTrain() {
       stampSeal();
       sfx.seal();
       const r0 = rankFor(sealsBefore), r1 = rankFor(totalSeals());
-      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=7"), 900);
+      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=8"), 900);
       if (!chapterDoneBefore && chapters[ci].lines.every((i) => isLearned(course.id, lines[i])))
-        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=7"), 1500);
+        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=8"), 1500);
       if (lines.every((l) => isLearned(course.id, l)))
-        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=7"), 2200);
+        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=8"), 2200);
     }
   } else {
     setStatus(`Finished with ${state.mistakes} mistake${state.mistakes > 1 ? "s" : ""}. Recite it once more without a mistake to seal it.`);
@@ -469,8 +519,11 @@ function nextUnsealed() {
 
 // ---------- one input handler for both modes ----------
 function onInput(event) {
-  if (state.busy) return false;
+  const premoving = state.mode === "train" && state.phase === "opponent";
+  if (state.mode === "train" && state.phase === "done") return false;
+  if (state.mode === "learn" && state.busy) return false;
   if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
+    if (premoving) return true; // picking up a piece for a premove: no dots, it isn't your turn yet
     if (state.mode === "learn") {
       stopAutoplay();
       if (state.ply >= line().moves.length) return false;
@@ -489,6 +542,7 @@ function onInput(event) {
   }
   if (event.type !== INPUT_EVENT_TYPE.validateMoveInput) return true;
   clearDots();
+  if (premoving) return queuePremove(event.squareFrom, event.squareTo);
   let mv;
   try {
     mv = new Chess(state.game.fen()).move({ from: event.squareFrom, to: event.squareTo, promotion: "q" });
@@ -529,8 +583,9 @@ function setMode(mode) {
   if (mode === "learn") {
     setCombo(0);
     state.busy = false;
+    state.premove = null;
     showLearn(0, false);
-    board.enableMoveInput(onInput, userColor === "w" ? COLOR.white : COLOR.black);
+    ensureInput();
   } else {
     startTrain();
   }
@@ -568,7 +623,7 @@ $("flip").onclick = flip;
 $("autoplay").onclick = () => { clearVerdict(); toggleAutoplay(); };
 $("sound").onclick = () => { setMuted(!isMuted()); renderSound(); if (!isMuted()) sfx.correct(0); };
 $("hint").onclick = () => {
-  if (state.mode !== "train" || state.ply >= line().moves.length || state.busy) return;
+  if (state.mode !== "train" || state.ply >= line().moves.length || state.phase !== "mine") return;
   if (state.missesThisMove < 2) { state.mistakes++; setCombo(0); }
   state.missesThisMove = 2;
   showHint();

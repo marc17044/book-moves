@@ -1,7 +1,15 @@
 import { Chess } from "../vendor/chess.js";
-import { COURSES, loadLines } from "./openings.js?v=7";
-import { makeBoard, learnedCount, esc } from "./shared.js?v=7";
-import { stats, level, rankFor, totalSeals, loadLast } from "./game.js?v=7";
+import { COURSES, loadLines } from "./openings.js?v=8";
+import { makeBoard, learnedCount, esc } from "./shared.js?v=8";
+import { stats, level, rankFor, totalSeals, loadLast } from "./game.js?v=8";
+
+// ---- now and then, the library greets you by name ----
+if (Math.random() < 0.34) {
+  const returning = stats().xp > 0;
+  document.getElementById("hero-title").textContent = returning
+    ? "Welcome back to the Mandt Library."
+    : "Welcome to the Mandt Library of chess openings.";
+}
 
 // ---- library card ----
 function renderCard() {
@@ -41,7 +49,7 @@ function render() {
       <a class="cover" href="course.html?id=${c.id}" aria-label="Open ${esc(c.name)}">
         <span class="ribbon" aria-hidden="true"></span>
         <span class="frontis">
-          <img class="crest" src="assets/crest-${c.id}.png?v=7" alt="">
+          <img class="crest" src="assets/crest-${c.id}.png?v=8" alt="">
           <span class="mini-board" data-id="${c.id}"></span>
         </span>
         <span class="title">${esc(c.name)}</span>

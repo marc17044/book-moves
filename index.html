@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#14231c">
-  <title>Book Moves: a library of chess openings</title>
+  <title>Book Moves: the Mandt Library of chess openings</title>
   <meta name="description" content="Learn chess openings for White and Black. 400 lines with notes, and a trainer that drills them until you know them by heart.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css?v=7">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body class="home">
   <header class="masthead">
     <a class="brand" href="./">
-      <img class="brand-mark" src="assets/logo.png?v=7" alt="" width="44" height="44">
+      <img class="brand-mark" src="assets/logo.png?v=8" alt="" width="44" height="44">
       <span>Book Moves</span>
     </a>
     <nav>
@@ -29,15 +29,19 @@
   <main>
     <section class="hero">
       <div class="hero-text">
-        <h1>A library of chess openings, learned one line at a time.</h1>
+        <div class="bookplate" aria-label="Ex libris Mandt">
+          <span class="ex">Ex Libris</span>
+          <span class="owner">Mandt</span>
+        </div>
+        <h1 id="hero-title">A library of chess openings, learned one line at a time.</h1>
         <p>Take a book off the shelf. Read each line with its notes, then play it from memory. Every line you recite without a mistake earns the library's wax seal.</p>
       </div>
 
       <aside class="library-card" id="library-card" aria-label="Your library card">
         <div class="card-top">
-          <img src="assets/seal-red.png?v=7" alt="" class="card-seal" width="64" height="64">
+          <img src="assets/seal-red.png?v=8" alt="" class="card-seal" width="64" height="64">
           <div>
-            <p class="card-label">Library card</p>
+            <p class="card-label">Mandt Library card</p>
             <p class="card-rank" id="rank">Visitor</p>
           </div>
         </div>
@@ -65,18 +69,18 @@
         </div>
       </div>
       <div class="shelf">
-        <img class="shelf-deco lamp" src="assets/lamp.png?v=7" alt="">
+        <img class="shelf-deco lamp" src="assets/lamp.png?v=8" alt="">
         <div id="books" class="books"></div>
-        <img class="shelf-deco bookend" src="assets/knight-bookend.png?v=7" alt="">
+        <img class="shelf-deco bookend" src="assets/knight-bookend.png?v=8" alt="">
       </div>
       <div class="plank" aria-hidden="true"></div>
     </section>
 
-    <img class="divider" src="assets/divider.png?v=7" alt="">
+    <img class="divider" src="assets/divider.png?v=8" alt="">
 
     <section id="start" class="start">
       <div class="index-card">
-        <img class="card-icon" src="assets/key.png?v=7" alt="">
+        <img class="card-icon" src="assets/key.png?v=8" alt="">
         <h2>Where to begin</h2>
         <p><b>With White,</b> start with the <a href="course.html?id=italian">Italian Game</a> if you play 1.e4. It teaches what every opening needs: fight for the centre, develop, castle. If you prefer 1.d4, the <a href="course.html?id=london">London System</a> gives you the same solid set-up in almost every game.</p>
         <p><b>With Black,</b> you need one answer to 1.e4 and one to 1.d4. The <a href="course.html?id=caro-kann">Caro-Kann</a> and the <a href="course.html?id=qgd">Queen's Gambit Declined</a> share one idea: a pawn on d5 that holds the centre.</p>
@@ -93,9 +97,9 @@
   </main>
 
   <footer class="colophon">
-    <p>Book Moves is free and open source. Opening names from the Lichess chess-openings list (CC0). Moves checked with Stockfish. Board by cm-chessboard, rules by chess.js, pieces from Wikimedia Commons (CC BY-SA 3.0). Your progress is saved only in this browser.</p>
+    <p>Book Moves, from the Mandt Library. Free and open source. Opening names from the Lichess chess-openings list (CC0). Moves checked with Stockfish. Board by cm-chessboard, rules by chess.js, pieces from Wikimedia Commons (CC BY-SA 3.0). Your progress is saved only in this browser.</p>
   </footer>
 
-  <script type="module" src="js/home.js?v=7"></script>
+  <script type="module" src="js/home.js?v=8"></script>
 </body>
 </html>

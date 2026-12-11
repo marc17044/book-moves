@@ -37,7 +37,7 @@ body {
   background-image:
     radial-gradient(130% 70% at 50% -10%, rgba(60, 100, 75, .55), transparent 60%),
     linear-gradient(rgba(10, 20, 14, .55), rgba(10, 20, 14, .55)),
-    url("../assets/texture-leather.png?v=7");
+    url("../assets/texture-leather.png?v=8");
   background-size: auto, auto, 380px;
   min-height: 100vh;
 }
@@ -75,11 +75,20 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 /* ---------- home: hero + library card ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 48px; align-items: center; margin: 28px 0 64px; }
 .hero h1 { font-size: clamp(2.3rem, 5vw, 4rem); color: var(--cream); }
+.bookplate {
+  display: inline-flex; flex-direction: column; align-items: center; margin: 0 0 22px; padding: 10px 26px 12px;
+  color: #000; border-radius: 4px; transform: rotate(-2deg);
+  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=8") center / 300px, var(--vellum);
+  box-shadow: inset 0 0 0 3px #fdf9ee, inset 0 0 0 4.5px #000, 0 10px 20px rgba(0,0,0,.5);
+  animation: card-in .8s var(--ease-out) both;
+}
+.bookplate .ex { font: italic 1rem/1 var(--display); }
+.bookplate .owner { font: 2.2rem/1.05 var(--display-sc); letter-spacing: .04em; }
 .hero-text p { font-size: 1.2rem; color: var(--cream-soft); max-width: 34rem; margin: 0; }
 
 .library-card {
   position: relative; color: var(--ink); padding: 22px 24px 20px; border-radius: 10px;
-  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=7") center / 400px, var(--vellum);
+  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=8") center / 400px, var(--vellum);
   box-shadow: 0 0 0 2px var(--gold), 0 0 0 6px rgba(0,0,0,.35), 0 20px 40px rgba(0,0,0,.5);
   transform: rotate(1.2deg); animation: card-in .9s var(--ease-out) .2s both;
 }
@@ -127,7 +136,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
   background:
     linear-gradient(90deg, rgba(0,0,0,.5) 0 12px, rgba(255,255,255,.12) 13px, transparent 20px),
     linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)),
-    url("../assets/texture-leather.png?v=7") center / 260px,
+    url("../assets/texture-leather.png?v=8") center / 260px,
     var(--leather-c);
   background-blend-mode: normal, normal, luminosity, normal;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.5), inset 6px 0 14px rgba(0,0,0,.4), 0 12px 20px rgba(0,0,0,.5);
@@ -171,7 +180,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 .start { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; margin-top: 56px; }
 .index-card {
   position: relative; color: var(--ink); padding: 32px 36px 28px; border-radius: 4px; transform: rotate(-.8deg);
-  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=7") center / 500px, var(--vellum);
+  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=8") center / 500px, var(--vellum);
   box-shadow: 0 18px 30px rgba(0,0,0,.5);
 }
 .index-card h2 { font-size: 2.1rem; color: #000; }
@@ -200,7 +209,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 }
 .page {
   min-width: 0; padding: 26px 28px 30px;
-  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=7") center / 520px, var(--vellum);
+  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=8") center / 520px, var(--vellum);
 }
 .left-page { border-radius: 4px 0 0 4px; box-shadow: inset -28px 0 36px -26px rgba(70, 45, 15, .6); }
 .right-page { position: relative; border-radius: 0 4px 4px 0; box-shadow: inset 28px 0 36px -26px rgba(70, 45, 15, .6); display: flex; flex-direction: column; }
@@ -267,7 +276,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 /* ---------- contents ---------- */
 .contents {
   margin-top: 40px; color: var(--ink); padding: 34px 38px 28px; border-radius: 6px;
-  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=7") center / 520px, var(--vellum);
+  background: linear-gradient(rgba(253, 249, 238, .86), rgba(253, 249, 238, .86)), url("../assets/texture-vellum.png?v=8") center / 520px, var(--vellum);
   box-shadow: 0 20px 40px rgba(0,0,0,.45);
 }
 .contents-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 20px; }
@@ -296,7 +305,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 .leader { border-bottom: 1.5px dotted rgba(35, 25, 15, .4); min-width: 12px; }
 .entry-moves { color: var(--ink-soft); font-size: .9rem; white-space: nowrap; }
 .mark { width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed rgba(35, 25, 15, .35); }
-.entry.sealed .mark { border: 0; background: url("../assets/seal-learned.png?v=7") center / contain no-repeat; transform: scale(1.25); }
+.entry.sealed .mark { border: 0; background: url("../assets/seal-learned.png?v=8") center / contain no-repeat; transform: scale(1.25); }
 .empty { font-style: italic; color: var(--ink-soft); }
 
 /* ---------- toasts and floaters ---------- */
