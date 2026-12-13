@@ -15,7 +15,8 @@ set STOCKFISH=C:\path\to\stockfish.exe      (Windows; on Mac/Linux: export STOCK
 python build_lines.py italian 100           # writes out-italian.json (takes about 15 minutes)
 python trim_lines.py                         # cuts back any line that ends badly for you
 python chapters.py italian                   # sorts into chapters, writes ../../data/italian.json
-python renote.py                             # rewrites the automatic notes in all four books
+python renote.py                             # rewrites the automatic notes (all books, or name some)
+python append_sicilian.py                    # refreshes the Italian book's Sicilian chapter
 node ../check-lines.mjs                      # checks every move is legal (run from the site folder)
 ```
 

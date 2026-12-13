@@ -4,7 +4,10 @@
 import { readFileSync } from "node:fs";
 import { Chess } from "../vendor/chess.js";
 
-const COURSES = { italian: "w", london: "w", "caro-kann": "b", qgd: "b" };
+const COURSES = {
+  italian: "w", london: "w", "caro-kann": "b", qgd: "b", sicilian: "b",
+  "counter-italian": "b", "counter-london": "b", "counter-caro-kann": "w", "counter-qgd": "w", "counter-sicilian": "w",
+};
 let errors = 0;
 for (const [id, color] of Object.entries(COURSES)) {
   const lines = JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)));

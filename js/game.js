@@ -9,7 +9,8 @@ export const RANKS = [
   { seals: 40, name: "Archivist" },
   { seals: 100, name: "Librarian" },
   { seals: 250, name: "Keeper of the Library" },
-  { seals: 400, name: "Grandmaster of the Library" },
+  { seals: 500, name: "Curator" },
+  { seals: 1000, name: "Grandmaster of the Library" },
 ];
 
 export const XP = { move: 2, clean: 10, firstSeal: 25 };
@@ -79,7 +80,8 @@ export function totalSeals() {
 
 // ---- celebrations ----
 export function toast(html, kind = "", icon = "") {
-  let shelf = document.querySelector(".toasts");
+  // On book pages, messages go in their own space under the board, so they never cover a piece.
+  let shelf = document.querySelector(".toast-dock") || document.querySelector(".toasts");
   if (!shelf) {
     shelf = document.createElement("div");
     shelf.className = "toasts";

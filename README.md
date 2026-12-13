@@ -6,19 +6,23 @@ A library of chess openings, learned one line at a time. Each opening is a book 
 
 ## The books
 
-| Book | For | Lines |
-| --- | --- | --- |
-| Italian Game | White, 1.e4 | 100 |
-| London System | White, 1.d4 | 100 |
-| Caro-Kann Defence | Black, against 1.e4 | 100 |
-| Queen's Gambit Declined | Black, against 1.d4 | 100 |
+Every main book has a counter book attached, which teaches how to beat that opening from the other side.
 
-Each book is split into chapters (for example, *Two Knights: 4.Ng5 d5* or *Advance Variation: 3.e5*), and every move has a note.
+| Book | For | Lines | Counter book | For | Lines |
+| --- | --- | --- | --- | --- | --- |
+| Italian Game (with a chapter on meeting the Sicilian with 2.c3) | White, 1.e4 | 116 | Against the Italian (3...Bc5) | Black | 100 |
+| London System | White, 1.d4 | 100 | Against the London (2...c5 and ...Qb6) | Black | 100 |
+| Caro-Kann Defence | Black vs 1.e4 | 100 | Against the Caro-Kann (Advance, 3.e5) | White | 100 |
+| Queen's Gambit Declined | Black vs 1.d4 | 100 | Against the QGD (Exchange Variation) | White | 100 |
+| Sicilian Defence (Accelerated Dragon) | Black vs 1.e4 | 93 | Against the Sicilian (Alapin, 2.c3) | White | 100 |
+
+Each book is split into chapters (for example *Two Knights: 4.Ng5 d5* or *Tarrasch main line: 7...Be7*), and every move has a note.
 
 ## How it works
 
 - **Read:** step through a line with the buttons or the arrow keys. A green arrow shows your next move, a grey arrow your opponent's.
 - **Recite:** the board plays your opponent. You play your moves from memory. A wrong move bounces back; after two misses the book shows the move.
+- **Premoves:** in Recite, you can play your next move while your opponent is still replying; it runs the moment their move lands.
 - **Seals and ranks:** a line counts as learned after one run with no mistakes. Correct moves earn XP, streaks and seals raise your rank from Visitor to Grandmaster of the Library. Progress is saved in your browser (no account needed).
 
 ## Where the lines come from

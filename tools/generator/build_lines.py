@@ -23,6 +23,20 @@ COURSES = {
                       prefer="d5 Bf5 e6 Nd7 Ngf6 c5 Nf6 Bg4 Bg6 Be7 Bd6 O-O Nc6 dxe4 Qb6 Qc7 Ne7 h6 cxd5"),
     "qgd": dict(color=chess.BLACK, root="d4 d5",
                 prefer="e6 Nf6 Be7 O-O Nbd7 c6 c5 h6 b6 Bb7 dxc4 Bd6 exd5 Nc6 a6 Re8 Nf8"),
+    "counter-italian": dict(color=chess.BLACK, root="e4 e5 Nf3 Nc6 Bc4 Bc5",
+                            prefer="Nf6 d6 a6 Ba7 O-O h6 Be6 Re8 Bb6 Ne7 Bxb4 Ba5", tol=25),
+    "counter-london": dict(color=chess.BLACK, root="d4 d5 Bf4 c5",
+                           prefer="Nc6 Nf6 Qb6 e6 c4 Bf5 Bd6 cxd4 Be7 O-O", tol=25),
+    "counter-caro-kann": dict(color=chess.WHITE, root="e4 c6 d4 d5 e5",
+                              prefer="Nf3 Be2 O-O c3 Be3 Nbd2 c4 Nxd4 dxc5 Bd3", tol=25,
+                              bias={"e4 c6 d4 d5 e5|Bf5": 7.0, "e4 c6 d4 d5 e5|c5": 0.25},
+                              engine_branch=3, engine_tol=60),
+    "counter-qgd": dict(color=chess.WHITE, root="d4 d5 c4 e6",
+                        prefer="Nc3 cxd5 Bg5 e3 Bd3 Qc2 Nf3 O-O Rab1 b4 Nge2", tol=25),
+    "sicilian": dict(color=chess.BLACK, root="e4 c5",
+                     prefer="Nc6 g6 Bg7 cxd4 Nf6 d6 O-O Nxd4 Bd7 a5 Qa5 Rc8", tol=45),
+    "counter-sicilian": dict(color=chess.WHITE, root="e4 c5 c3",
+                             prefer="d4 Nf3 Be2 Bd3 O-O cxd4 Be3 Nc3 Bc4 exd5 e5", tol=30),
 }
 
 cid = sys.argv[1]
@@ -96,18 +110,30 @@ def my_move(b, opp_blundered=False):
         return book[0][2]
     return cands[0][0]
 
+# optional per-course weighting of an opponent's move at a given position: "moves|san": factor
+BIAS = {}
+for path, f in cfg.get("bias", {}).items():
+    seq, san = path.split("|")
+    bb = chess.Board()
+    for t in seq.split():
+        bb.push_san(t)
+    BIAS[(key(bb), bb.parse_san(san).uci())] = f
+
 def opp_candidates(b):
     k = key(b)
     eco = children.get(k, {})
     c = {u: n + 0.5 for u, n in eco.items()}
     for u in hand_opp.get(k, ()):
-        c[u] = c.get(u, 0) + 3
-    if not c:  # out of book: engine's two most sensible moves
+        c[u] = c.get(u, 0) + 8
+    for u in list(c):
+        c[u] *= BIAS.get((k, u), 1.0)
+    if not c:  # out of book: the engine's most sensible moves
         an = analyse(b)
         best = an[0][1]
-        for m, s in an[:2]:
-            if s >= best - 40:
-                c[m.uci()] = 0.6 if m == an[0][0] else 0.25
+        nb, tol = cfg.get("engine_branch", 2), cfg.get("engine_tol", 40)
+        for i, (m, s) in enumerate(an[:nb]):
+            if s >= best - tol:
+                c[m.uci()] = [0.6, 0.25, 0.15][i] if i < 3 else 0.1
     items = sorted(c.items(), key=lambda t: -t[1])[:5]
     tot = sum(v for _, v in items)
     return [(chess.Move.from_uci(u), v / tot) for u, v in items]

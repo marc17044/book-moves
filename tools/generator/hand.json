@@ -1404,5 +1404,940 @@
     }
    ]
   }
+ ],
+ "counter-italian": [
+  {
+   "name": "Meet the Italian with 3...Bc5",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Bc5",
+     "note": "Mirror White's bishop: yours aims at f2 just as theirs aims at f7."
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": "Hit e4 at once, so d4 is harder for White to play."
+    },
+    {
+     "san": "d3",
+     "note": ""
+    },
+    {
+     "san": "d6",
+     "note": "Keep the bishop's diagonal open and support e5."
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "a6",
+     "note": "Make a home on a7 for the bishop, out of reach of d4-d5 tricks and b4."
+    },
+    {
+     "san": "a4",
+     "note": ""
+    },
+    {
+     "san": "Ba7",
+     "note": ""
+    },
+    {
+     "san": "Re1",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "h3",
+     "note": ""
+    },
+    {
+     "san": "h6",
+     "note": "Copy White's useful move: no Bg5 or Ng5 for White."
+    }
+   ]
+  },
+  {
+   "name": "The Evans Gambit: 4.b4",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Bc5",
+     "note": ""
+    },
+    {
+     "san": "b4",
+     "note": "The Evans Gambit: White gives a pawn to build a big centre quickly."
+    },
+    {
+     "san": "Bxb4",
+     "note": "Take it. Accepting is the most testing answer."
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Ba5",
+     "note": "Keep the bishop pinning the c3 pawn."
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d6",
+     "note": "The Lasker idea: hold e5 and give back material only on your terms."
+    }
+   ]
+  },
+  {
+   "name": "Against the quick 4.d4",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "Bc5",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": "White opens the centre at once."
+    },
+    {
+     "san": "Bxd4",
+     "note": "Take with the bishop, not the pawn."
+    },
+    {
+     "san": "Nxd4",
+     "note": ""
+    },
+    {
+     "san": "Nxd4",
+     "note": "Swap down. White's attack has lost a lot of its force."
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "d6",
+     "note": "Develop and keep your extra central control."
+    }
+   ]
+  }
+ ],
+ "counter-london": [
+  {
+   "name": "Hit the London with ...c5 and ...Qb6",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": "Strike at d4 before White's pyramid is ready."
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Qb6",
+     "note": "The key idea: the bishop left b2 undefended."
+    },
+    {
+     "san": "Qb3",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": "Gain space with tempo on the queen."
+    },
+    {
+     "san": "Qc2",
+     "note": ""
+    },
+    {
+     "san": "Bf5",
+     "note": "Challenge the queen. If White grabs the bishop with Qxf5, then ...Qxb2 attacks the rook on a1 and the knight on b1, and Black wins back more than the piece."
+    },
+    {
+     "san": "Qc1",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": "Black has a comfortable game with play on the queenside."
+    }
+   ]
+  },
+  {
+   "name": "If White plays 3.c3",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": "White protects d4 with a pawn first."
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Qb6",
+     "note": "The same idea as always: the queen eyes b2."
+    },
+    {
+     "san": "Qb3",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": ""
+    },
+    {
+     "san": "Qc2",
+     "note": ""
+    },
+    {
+     "san": "Bf5",
+     "note": "Chase the queen again. Qxf5 loses to ...Qxb2."
+    },
+    {
+     "san": "Qc1",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "If White plays 3.Nf3",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "Bf4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": "White develops first and keeps c3 for later."
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Qb6",
+     "note": "Pressure on b2 again."
+    },
+    {
+     "san": "Qb3",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": ""
+    },
+    {
+     "san": "Qc2",
+     "note": ""
+    },
+    {
+     "san": "Bf5",
+     "note": ""
+    },
+    {
+     "san": "Qc1",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "counter-caro-kann": [
+  {
+   "name": "The Advance Variation: 3.e5 Bf5",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": "The Advance: take space and keep Black cramped."
+    },
+    {
+     "san": "Bf5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": "The Short System: quiet, solid development."
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Be2",
+     "note": "Castle quickly; the attack comes later."
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "Be3",
+     "note": "Hit c5 and protect d4."
+    },
+    {
+     "san": "cxd4",
+     "note": ""
+    },
+    {
+     "san": "Nxd4",
+     "note": ""
+    },
+    {
+     "san": "Ne7",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": "Gain more space and keep Black's pieces passive."
+    }
+   ]
+  },
+  {
+   "name": "Against 3...c5",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": "Black strikes at d4 straight away."
+    },
+    {
+     "san": "dxc5",
+     "note": "Take it. The pawn on c5 is hard for Black to win back cleanly."
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Be3",
+     "note": "Hold on to the extra pawn."
+    }
+   ]
+  }
+ ],
+ "counter-qgd": [
+  {
+   "name": "The Exchange Variation and the minority attack",
+   "moves": [
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "cxd5",
+     "note": "The Exchange: fix Black's pawns in the Carlsbad structure."
+    },
+    {
+     "san": "exd5",
+     "note": ""
+    },
+    {
+     "san": "Bg5",
+     "note": ""
+    },
+    {
+     "san": "c6",
+     "note": ""
+    },
+    {
+     "san": "e3",
+     "note": ""
+    },
+    {
+     "san": "Be7",
+     "note": ""
+    },
+    {
+     "san": "Bd3",
+     "note": ""
+    },
+    {
+     "san": "Nbd7",
+     "note": ""
+    },
+    {
+     "san": "Qc2",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Re8",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "Nf8",
+     "note": ""
+    },
+    {
+     "san": "Rab1",
+     "note": "The plan: push b4-b5 to break up Black's queenside pawns. This is the minority attack."
+    }
+   ]
+  }
+ ],
+ "sicilian": [
+  {
+   "name": "The Accelerated Dragon",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": "The Sicilian: fight for d4 from the side and play for a win."
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "cxd4",
+     "note": ""
+    },
+    {
+     "san": "Nxd4",
+     "note": ""
+    },
+    {
+     "san": "g6",
+     "note": "The Accelerated Dragon: the bishop goes to g7, and you keep the option of ...d5 in one move."
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "Bg7",
+     "note": ""
+    },
+    {
+     "san": "Be3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": "Castle first. Your bishop on g7 is your best piece."
+    }
+   ]
+  },
+  {
+   "name": "Against the Maroczy Bind: 5.c4",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "cxd4",
+     "note": ""
+    },
+    {
+     "san": "Nxd4",
+     "note": ""
+    },
+    {
+     "san": "g6",
+     "note": ""
+    },
+    {
+     "san": "c4",
+     "note": "The Maroczy Bind: White clamps d5."
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": ""
+    },
+    {
+     "san": "d6",
+     "note": ""
+    },
+    {
+     "san": "Be2",
+     "note": ""
+    },
+    {
+     "san": "Nxd4",
+     "note": "Trade a pair of knights to ease the squeeze."
+    },
+    {
+     "san": "Qxd4",
+     "note": ""
+    },
+    {
+     "san": "Bg7",
+     "note": "The bishop hits the queen and the long diagonal."
+    }
+   ]
+  },
+  {
+   "name": "Against the Alapin: 2.c3",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": "Hit e4 at once."
+    },
+    {
+     "san": "e5",
+     "note": ""
+    },
+    {
+     "san": "Nd5",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "cxd4",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": "Develop and pressure d4."
+    }
+   ]
+  }
+ ],
+ "counter-sicilian": [
+  {
+   "name": "The Alapin: 2.c3 d5",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": "The Alapin: prepare d4 and build a full pawn centre."
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "exd5",
+     "note": ""
+    },
+    {
+     "san": "Qxd5",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": ""
+    },
+    {
+     "san": "Bg4",
+     "note": ""
+    },
+    {
+     "san": "Be2",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "O-O",
+     "note": ""
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Be3",
+     "note": ""
+    },
+    {
+     "san": "cxd4",
+     "note": ""
+    },
+    {
+     "san": "cxd4",
+     "note": ""
+    },
+    {
+     "san": "Be7",
+     "note": ""
+    },
+    {
+     "san": "Nc3",
+     "note": "Develop with tempo on the queen. Your isolated d-pawn gives you space and active pieces."
+    }
+   ]
+  },
+  {
+   "name": "The Alapin: 2...Nf6",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "Nf6",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": "Chase the knight."
+    },
+    {
+     "san": "Nd5",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "cxd4",
+     "note": ""
+    },
+    {
+     "san": "Nf3",
+     "note": "Develop first; the d4 pawn is not running away."
+    },
+    {
+     "san": "Nc6",
+     "note": ""
+    },
+    {
+     "san": "Bc4",
+     "note": "Put pressure on the knight on d5."
+    }
+   ]
+  },
+  {
+   "name": "Against 2...d6 and 2...e6",
+   "moves": [
+    {
+     "san": "e4",
+     "note": ""
+    },
+    {
+     "san": "c5",
+     "note": ""
+    },
+    {
+     "san": "c3",
+     "note": ""
+    },
+    {
+     "san": "e6",
+     "note": ""
+    },
+    {
+     "san": "d4",
+     "note": ""
+    },
+    {
+     "san": "d5",
+     "note": ""
+    },
+    {
+     "san": "e5",
+     "note": "A French-style position where your extra c3 pawn helps you."
+    }
+   ]
+  }
  ]
 }

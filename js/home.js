@@ -1,7 +1,7 @@
 import { Chess } from "../vendor/chess.js";
-import { COURSES, loadLines } from "./openings.js?v=8";
-import { makeBoard, learnedCount, esc } from "./shared.js?v=8";
-import { stats, level, rankFor, totalSeals, loadLast } from "./game.js?v=8";
+import { COURSES, loadLines, mainBooks, counterFor, crestUrl } from "./openings.js?v=9";
+import { makeBoard, learnedCount, esc } from "./shared.js?v=9";
+import { stats, level, rankFor, totalSeals, loadLast } from "./game.js?v=9";
 
 // ---- now and then, the library greets you by name ----
 if (Math.random() < 0.34) {
@@ -41,28 +41,38 @@ const books = document.getElementById("books");
 let filter = "all";
 
 function render() {
-  const list = COURSES.filter((c) => filter === "all" || c.color === filter);
+  // A book stays on the shelf if either it or its attached counter book is for the chosen colour.
+  const list = mainBooks().filter((c) => filter === "all" || c.color === filter || counterFor(c.id)?.color === filter);
   books.innerHTML = list
-    .map(
-      (c, i) => `
+    .map((c, i) => {
+      const k = counterFor(c.id);
+      return `
     <article class="book ${c.color}" style="--i:${i}">
       <a class="cover" href="course.html?id=${c.id}" aria-label="Open ${esc(c.name)}">
         <span class="ribbon" aria-hidden="true"></span>
         <span class="frontis">
-          <img class="crest" src="assets/crest-${c.id}.png?v=8" alt="">
+          <img class="crest" src="${crestUrl(c)}" alt="">
           <span class="mini-board" data-id="${c.id}"></span>
         </span>
-        <span class="title">${esc(c.name)}</span>
+        <span class="title ${c.name.length > 18 ? "long" : ""}">${esc(c.name)}</span>
         <span class="plate">
           <span class="side">For ${c.color === "white" ? "White" : "Black"}, ${esc(c.firstMove)}</span>
           <span class="tally" data-tally="${c.id}">100 lines</span>
-          <span class="meter" aria-hidden="true"><i></i></span>
+          <span class="meter" aria-hidden="true"><i data-meter="${c.id}"></i></span>
         </span>
       </a>
+      ${k ? `
+      <a class="companion ${k.color} ${filter !== "all" && k.color === filter ? "match" : ""}" href="course.html?id=${k.id}">
+        <span class="companion-kicker">Counter book</span>
+        <span class="companion-title">${esc(k.name)}</span>
+        <span class="companion-side">For ${k.color === "white" ? "White" : "Black"}, ${esc(k.firstMove)}</span>
+        <span class="tally" data-tally="${k.id}">100 lines</span>
+        <span class="meter" aria-hidden="true"><i data-meter="${k.id}"></i></span>
+      </a>` : ""}
       <p class="blurb">${esc(c.summary)}</p>
       <p class="book-links"><a class="btn small" href="course.html?id=${c.id}">Read</a> <a class="btn small primary" href="course.html?id=${c.id}&mode=train">Recite</a></p>
-    </article>`
-    )
+    </article>`;
+    })
     .join("");
 
   books.querySelectorAll(".mini-board").forEach(async (el) => {
@@ -71,14 +81,17 @@ function render() {
     const g = new Chess();
     if (lines) lines[0].moves.slice(0, c.previewPlies).forEach((m) => g.move(m.san));
     makeBoard(el, { fen: g.fen(), orientation: c.color, interactive: false, animation: 0 });
+  });
+  // progress for every book on the shelf, main and counter
+  list.flatMap((c) => [c, counterFor(c.id)]).filter(Boolean).forEach(async (c) => {
+    const lines = await loadLines(c).catch(() => null);
+    if (!lines) return;
+    const n = learnedCount(c.id);
     const tally = books.querySelector(`[data-tally="${c.id}"]`);
-    if (lines && tally) {
-      const n = learnedCount(c.id);
-      tally.textContent = n ? `${n} of ${lines.length} sealed` : `${lines.length} lines`;
-      const book = el.closest(".book");
-      book.style.setProperty("--progress", n / lines.length);
-      book.querySelector(".meter i").style.width = `${(n / lines.length) * 100}%`;
-    }
+    if (tally) tally.textContent = n ? `${n} of ${lines.length} sealed` : `${lines.length} lines`;
+    const meter = books.querySelector(`[data-meter="${c.id}"]`);
+    if (meter) meter.style.width = `${(n / lines.length) * 100}%`;
+    if (!c.counterOf) books.querySelector(`[data-tally="${c.id}"]`)?.closest(".book")?.style.setProperty("--progress", n / lines.length);
   });
 }
 

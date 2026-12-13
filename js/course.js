@@ -1,14 +1,14 @@
 import { Chess } from "../vendor/chess.js";
-import { getCourse, loadLines, ROMAN } from "./openings.js?v=8";
+import { getCourse, loadLines, ROMAN, counterFor, crestUrl } from "./openings.js?v=9";
 import {
   makeBoard, COLOR, INPUT_EVENT_TYPE, MARKER_TYPE, ARROW_TYPE,
   isLearned, recordRun, resetCourse, esc, moveLabel, movesText, learnedCount,
-} from "./shared.js?v=8";
+} from "./shared.js?v=9";
 import {
   addXp, practisedToday, noteCombo, stats, toast, floatText, pulse, XP, rankFor, totalSeals,
   TIERS, tierFor, saveLast,
-} from "./game.js?v=8";
-import { sfx, isMuted, setMuted } from "./sound.js?v=8";
+} from "./game.js?v=9";
+import { sfx, isMuted, setMuted } from "./sound.js?v=9";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -23,7 +23,17 @@ document.title = `${course.name} | Book Moves`;
 $("course-name").textContent = course.name;
 $("course-sub").textContent = `For ${course.color === "white" ? "White" : "Black"}, ${course.firstMove}. ${course.summary}`;
 $("course-intro").textContent = course.intro;
-$("crest").src = `assets/crest-${course.id}.png?v=8`;
+$("crest").src = crestUrl(course.counterOf ? getCourse(course.counterOf) : course);
+{
+  // link a main book and its counter book to each other
+  const sib = course.counterOf ? getCourse(course.counterOf) : counterFor(course.id);
+  if (sib) {
+    $("sibling").hidden = false;
+    $("sibling").innerHTML = course.counterOf
+      ? `This is the counter book to <a href="course.html?id=${sib.id}">${esc(sib.name)}</a>: it teaches how to beat that opening from the other side.`
+      : `Facing this opening from the other side? Open the counter book: <a href="course.html?id=${sib.id}">${esc(sib.name)}</a> (for ${sib.color === "white" ? "White" : "Black"}).`;
+  }
+}
 
 const userColor = course.color === "white" ? "w" : "b";
 const board = makeBoard($("board"), { orientation: course.color });
@@ -486,11 +496,11 @@ function finishTrain() {
       stampSeal();
       sfx.seal();
       const r0 = rankFor(sealsBefore), r1 = rankFor(totalSeals());
-      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=8"), 900);
+      if (r1.name !== r0.name) setTimeout(() => toast(`New rank: <b>${r1.name}</b>`, "gold", "assets/laurel.png?v=9"), 900);
       if (!chapterDoneBefore && chapters[ci].lines.every((i) => isLearned(course.id, lines[i])))
-        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=8"), 1500);
+        setTimeout(() => toast(`Chapter sealed: <b>${chapters[ci].name}</b>`, "gold", "assets/medal.png?v=9"), 1500);
       if (lines.every((l) => isLearned(course.id, l)))
-        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=8"), 2200);
+        setTimeout(() => toast(`You have sealed the whole <b>${course.name}</b> book.`, "gold", "assets/laurel.png?v=9"), 2200);
     }
   } else {
     setStatus(`Finished with ${state.mistakes} mistake${state.mistakes > 1 ? "s" : ""}. Recite it once more without a mistake to seal it.`);

@@ -1,9 +1,8 @@
 import os
-import json, chess, chess.engine, sys, os.path
+import json, chess, chess.engine, sys
 eng = chess.engine.SimpleEngine.popen_uci([os.environ.get("STOCKFISH", "stockfish")])
-for cid, me in [("london", chess.WHITE), ("caro-kann", chess.BLACK), ("qgd", chess.BLACK), ("italian", chess.WHITE)]:
-    if not os.path.exists(f"out-{cid}.json"):
-        continue
+for cid, me in [("london", chess.WHITE), ("caro-kann", chess.BLACK), ("qgd", chess.BLACK), ("italian", chess.WHITE), ("sicilian", chess.BLACK),
+                ("counter-italian", chess.BLACK), ("counter-london", chess.BLACK), ("counter-caro-kann", chess.WHITE), ("counter-qgd", chess.WHITE), ("counter-sicilian", chess.WHITE)]:
     L = json.load(open(f"out-{cid}.json")); seen = {" ".join(m["san"] for m in l["moves"]) for l in L}; out = []
     for l in L:
         if l["eval"] >= -60:

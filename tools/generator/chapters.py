@@ -14,6 +14,75 @@ for f in sorted(glob.glob("eco/?.tsv")):
 
 # (chapter name, [move prefixes]) in book order. A line goes to the chapter with the longest matching prefix.
 CHAPTERS = {
+    "counter-caro-kann": [
+        ("3...Bf5, Short System: 8...dxc4", ["e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 c4 dxc4"]),
+        ("3...Bf5, Short System: 8...Nbc6", ["e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 c4 Nbc6"]),
+        ("3...Bf5, Short System: 8...a6", ["e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 c4 a6"]),
+        ("3...Bf5: other tries", ["e4 c6 d4 d5 e5 Bf5"]),
+        ("3...c5: ...Ne7 and ...Nf5", ["e4 c6 d4 d5 e5 c5 dxc5 e6 Be3 Ne7 Nf3 Nf5"]),
+        ("3...c5: ...Ne7, other plans", ["e4 c6 d4 d5 e5 c5 dxc5 e6 Be3 Ne7"]),
+        ("3...c5: ...Nd7", ["e4 c6 d4 d5 e5 c5 dxc5 e6 Be3 Nd7"]),
+        ("3...c5: ...Nh6", ["e4 c6 d4 d5 e5 c5 dxc5 e6 Be3 Nh6"]),
+        ("3...c5: other tries", ["e4 c6 d4 d5 e5 c5"]),
+        ("Other third moves", ["e4 c6 d4 d5 e5"]),
+    ],
+    "sicilian": [
+        ("Open Sicilian: 5.Nc3 Bg7", ["e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3", "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Be3", "e4 c5 Nf3 Nc6 Nc3 g6 d4 cxd4"]),
+        ("The Maroczy Bind: 5.c4", ["e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4"]),
+        ("White trades: 5.Nxc6", ["e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nxc6"]),
+        ("Open Sicilian: other fifth moves", ["e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6"]),
+        ("The Rossolimo: 3.Bb5", ["e4 c5 Nf3 Nc6 Bb5"]),
+        ("Third-move sidelines", ["e4 c5 Nf3 Nc6"]),
+        ("The Smith-Morra and 2.d4", ["e4 c5 d4"]),
+        ("The Alapin: 2.c3", ["e4 c5 c3"]),
+        ("The Closed and Grand Prix: 2.Nc3 and 2.f4", ["e4 c5 Nc3", "e4 c5 f4"]),
+        ("Other second moves", ["e4 c5"]),
+    ],
+    "counter-sicilian": [
+        ("2...Nf6 main line: 7...d6 8.exd6 Qxd6", ["e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 Bc4 Nb6 Be2 d6 exd6 Qxd6"]),
+        ("2...Nf6: the 8...dxc3 gambit", ["e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 Bc4 Nb6 Be2 d6 exd6 dxc3"]),
+        ("2...Nf6: Black fianchettoes with ...g6", ["e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 Bc4 Nb6 Be2 g6"]),
+        ("2...Nf6: other tries", ["e4 c5 c3 Nf6"]),
+        ("Against 2...d5 and 4...Nc6", ["e4 c5 c3 d5 exd5 Qxd5 d4 Nc6"]),
+        ("Against 2...d5 and 4...cxd4", ["e4 c5 c3 d5 exd5 Qxd5 d4 cxd4"]),
+        ("Against 2...d5 and 4...Nf6", ["e4 c5 c3 d5 exd5 Qxd5 d4 Nf6"]),
+        ("Against 2...d5: other fourth moves", ["e4 c5 c3 d5 exd5 Qxd5"]),
+        ("Against 2...d5 3...Nf6", ["e4 c5 c3 d5 exd5 Nf6"]),
+        ("2...e6: the French-style ...Qb6 and ...cxd4", ["e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 Be2 cxd4"]),
+        ("2...e6: ...Qb6 and ...Nh6", ["e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 Be2 Nh6"]),
+        ("2...e6: other tries", ["e4 c5 c3 e6"]),
+        ("Other second moves", ["e4 c5 c3"]),
+    ],
+    "counter-london": [
+        ("The main London: 3.e3", ["d4 d5 Bf4 c5 e3"]),
+        ("White develops first: 3.Nf3", ["d4 d5 Bf4 c5 Nf3"]),
+        ("White supports d4: 3.c3", ["d4 d5 Bf4 c5 c3"]),
+        ("White takes: 3.dxc5", ["d4 d5 Bf4 c5 dxc5"]),
+        ("The gambit: 3.e4", ["d4 d5 Bf4 c5 e4"]),
+        ("Other third moves", ["d4 d5 Bf4 c5"]),
+    ],
+    "counter-qgd": [
+        ("Exchange Variation: 3...Nf6 4.cxd5 exd5", ["d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5"]),
+        ("Exchange Variation: Black takes back with the knight", ["d4 d5 c4 e6 Nc3 Nf6 cxd5 Nxd5"]),
+        ("Against 3...Be7", ["d4 d5 c4 e6 Nc3 Be7"]),
+        ("Tarrasch main line: 7...Be7", ["d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7"]),
+        ("Tarrasch: early ...Bg4 or ...cxd4", ["d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6"]),
+        ("Tarrasch: the ...c4 push", ["d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 c4"]),
+        ("Tarrasch: other tries", ["d4 d5 c4 e6 Nc3 c5"]),
+        ("Against the Semi-Slav: 3...c6 and ...Nf6", ["d4 d5 c4 e6 Nc3 c6 e3 Nf6"]),
+        ("Against the Stonewall: 3...c6 and ...f5", ["d4 d5 c4 e6 Nc3 c6 e3 f5"]),
+        ("Other third moves", ["d4 d5 c4 e6 Nc3", "d4 d5 c4 e6"]),
+    ],
+    "counter-italian": [
+        ("Giuoco Pianissimo: c3 and d3", ["e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3", "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3"]),
+        ("c3 with an early b4", ["e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4"]),
+        ("Giuoco Piano: c3 and d4", ["e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4"]),
+        ("The Evans Gambit: 4.b4", ["e4 e5 Nf3 Nc6 Bc4 Bc5 b4"]),
+        ("Early castling: 4.O-O", ["e4 e5 Nf3 Nc6 Bc4 Bc5 O-O"]),
+        ("Quiet 4.d3 and Nc3", ["e4 e5 Nf3 Nc6 Bc4 Bc5 d3"]),
+        ("The early 4.d4", ["e4 e5 Nf3 Nc6 Bc4 Bc5 d4"]),
+        ("Other fourth moves", ["e4 e5 Nf3 Nc6 Bc4 Bc5"]),
+    ],
     "italian": [
         ("Pianissimo with ...d6: Black castles", ["e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O"]),
         ("Pianissimo with ...d6: ...a6 first", ["e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a6"]),
@@ -77,7 +146,7 @@ CHAPTERS = {
         ("Rare second moves", ["d4 d5"]),
     ],
 }
-FAMILIES = ["Italian Game", "Queen's Pawn Game", "Indian Defense", "Caro-Kann Defense", "Queen's Gambit Declined", "London System"]
+FAMILIES = ["Italian Game", "Queen's Pawn Game", "Indian Defense", "Caro-Kann Defense", "Queen's Gambit Declined", "London System", "Sicilian Defense"]
 
 cid = sys.argv[1]
 src = sys.argv[2] if len(sys.argv) > 2 else f"out-{cid}.json"
@@ -102,7 +171,7 @@ def deepest_name(moves):
 
 
 PIECE = {chess.PAWN: "pawn", chess.KNIGHT: "knight", chess.BISHOP: "bishop", chess.ROOK: "rook", chess.QUEEN: "queen", chess.KING: "king"}
-ME = chess.WHITE if cid in ("italian", "london") else chess.BLACK
+ME = chess.WHITE if cid in ("italian", "london", "counter-caro-kann", "counter-qgd", "counter-sicilian") else chess.BLACK
 KEEP_OUT = {"h3": "g4", "a3": "b4", "h6": "g5", "a6": "b5"}
 
 

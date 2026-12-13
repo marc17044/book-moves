@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css?v=8">
-  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/markers/markers.css?v=8">
-  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/arrows/arrows.css?v=8">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/chessboard.css?v=9">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/markers/markers.css?v=9">
+  <link rel="stylesheet" href="vendor/cm-chessboard-assets/extensions/arrows/arrows.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body class="reading">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,7 +33,7 @@
 
   <header class="masthead">
     <a class="brand" href="./">
-      <img class="brand-mark" src="assets/logo.png?v=8" alt="" width="44" height="44">
+      <img class="brand-mark" src="assets/logo.png?v=9" alt="" width="44" height="44">
       <span>Book Moves</span>
     </a>
     <nav><a href="./#shelf">Back to the shelf</a></nav>
@@ -45,6 +45,7 @@
       <div class="title-text">
         <h1 id="course-name"></h1>
         <p id="course-sub" class="sub"></p>
+        <p class="sibling" id="sibling" hidden></p>
         <details class="about">
           <summary>About this book</summary>
           <p id="course-intro"></p>
@@ -54,9 +55,9 @@
 
     <div class="spread">
       <section class="page left-page">
+        <div class="feedback" aria-live="polite"><div class="verdict" id="verdict" hidden></div></div>
         <div class="board-wrap" id="board-wrap">
           <div id="board" class="board"></div>
-          <div class="verdict" id="verdict" aria-live="polite" hidden></div>
           <div class="embers" id="embers" aria-hidden="true"></div>
         </div>
         <div class="controls" id="read-controls">
@@ -71,6 +72,7 @@
           <button id="hint" class="wide"><svg><use href="#i-hint"/></svg> Show the move</button>
           <button id="restart" class="wide"><svg><use href="#i-again"/></svg> Start again</button>
         </div>
+        <div class="toast-dock" aria-live="polite"></div>
       </section>
 
       <section class="page right-page">
@@ -101,7 +103,7 @@
           </div>
           <ol id="moves" class="moves" aria-label="Moves of this line"></ol>
         </div>
-        <img class="seal-big" id="seal-big" src="assets/seal-learned.png?v=8" alt="Sealed: you know this line" hidden>
+        <img class="seal-big" id="seal-big" src="assets/seal-learned.png?v=9" alt="Sealed: you know this line" hidden>
       </section>
     </div>
 
@@ -128,6 +130,6 @@
     <p>In Read mode, the left and right arrow keys turn through the moves.</p>
   </footer>
 
-  <script type="module" src="js/course.js?v=8"></script>
+  <script type="module" src="js/course.js?v=9"></script>
 </body>
 </html>

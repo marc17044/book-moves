@@ -6,7 +6,8 @@ PIECE = {chess.PAWN: "pawn", chess.KNIGHT: "knight", chess.BISHOP: "bishop", che
 VAL = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 100}
 CENTRE = {chess.D4, chess.E4, chess.D5, chess.E5}
 WIDE_CENTRE = {chess.parse_square(s) for s in "c3 d3 e3 f3 c4 d4 e4 f4 c5 d5 e5 f5 c6 d6 e6 f6".split()}
-ME = {"italian": chess.WHITE, "london": chess.WHITE, "caro-kann": chess.BLACK, "qgd": chess.BLACK}
+ME = {"italian": chess.WHITE, "london": chess.WHITE, "caro-kann": chess.BLACK, "qgd": chess.BLACK, "sicilian": chess.BLACK,
+      "counter-italian": chess.BLACK, "counter-london": chess.BLACK, "counter-caro-kann": chess.WHITE, "counter-qgd": chess.WHITE, "counter-sicilian": chess.WHITE}
 ENDINGS = ("You are winning.", "You have a clear advantage.", "You are slightly better.",
            "The position is roughly equal and full of play.",
            "Your opponent is slightly better here, but the position is solid and playable.",
@@ -93,8 +94,8 @@ def describe(b, mv, prev, me_color):
         elif to in CENTRE:
             parts.append(f"{who} put{s} a pawn on {sq(to)}, claiming the centre")
         elif keep:
-            luft = " and gives the king an escape square" if san[0] == "h" else ""
-            parts.append(f"{who} play{s} {san}, so enemy pieces can't use {keep}{luft}")
+            luft = ", and the king gets an escape square" if san[0] == "h" else ""
+            parts.append(f"{who} play{s} {san}: enemy pieces can't use {keep}{luft}")
         elif guards:
             t = guards[0]
             parts.append(f"{who} play{s} {san}, protecting the {PIECE[b2.piece_at(t).piece_type]} on {sq(t)}")
@@ -150,8 +151,11 @@ def describe(b, mv, prev, me_color):
     return text[0].upper() + text[1:]
 
 
-for cid in ["italian", "london", "caro-kann", "qgd"]:
+import os, sys
+for cid in (sys.argv[1:] or list(ME)):
     path = f"../../data/{cid}.json"
+    if not os.path.exists(path):
+        continue
     lines = json.load(open(path))
     changed = 0
     for ln in lines:
